@@ -1,3 +1,5 @@
 .DS_Store
 # full-resolution source clips for media/explore/ (about 220 MB); the site uses the web copies
 media/modes/
+# full-resolution source of media/rescue_fly.mp4 (75 MB); the site uses the web copy
+media/BOLT_rescue_flythrough.mp4
