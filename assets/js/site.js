@@ -53,6 +53,12 @@
         const [f0, f1] = (m.v.dataset.fade || `${m.a} ${m.a}`).split(' ').map(Number);
         const o = f1 > f0 ? Math.min(1, Math.max(0, (p - f0) / (f1 - f0))) : +(p >= f0);
         m.v.style.opacity = o;
+        // keep the camera "moving forward" through the dissolve: the school pushes in while
+        // the rescue shot settles from a slight zoom, so the two read as one continuous move
+        if (!reduced) {
+          vids.forEach(x => { if (x !== m) x.v.style.transform = `scale(${1 + 0.1 * o})`; });
+          m.v.style.transform = `scale(${1.06 - 0.06 * o})`;
+        }
         fly.classList.toggle('mission', o > 0.5);
       }
       if (reduced) return;
