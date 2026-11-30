@@ -1,5 +1,5 @@
-// Project-page template behaviour: nav menu, hero video, highlights carousel,
-// tabs, film dialog, FAQ expand-all, BibTeX copy, scroll reveal.
+// Project-page behaviour: nav menu, hero video, school flythrough, tabbed stages,
+// school explorer, FAQ expand-all, BibTeX copy, scroll reveal.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -28,67 +28,119 @@
     hv.addEventListener('play', sync); hv.addEventListener('pause', sync); sync();
   }
 
-  // ---- Highlights carousel: auto-advance with progress dots
-  const track = $('#hlTrack'), pager = $('#hlPager'), playBtn = $('#hlPlay');
-  if (track) {
-    const cards = $$('.hcard', track);
-    let idx = 0, t0 = 0, running = !reduced, raf, inView = false;
-    const dots = cards.map((c, i) => {
-      const d = document.createElement('button');
-      d.className = 'dot'; d.type = 'button'; d.innerHTML = '<i></i>';
-      d.setAttribute('aria-label', `Highlight ${i + 1}`);
-      d.addEventListener('click', () => go(i, true));
-      pager.appendChild(d); return d;
+  // ---- School + mission: scroll progress drives each .scrub video across its data-range,
+  // text beats fade in by progress, and the mission video fades in over the school.
+  const fly = $('#school'), flyBar = $('#flyProg');
+  if (fly) {
+    const beats = $$('.beat', fly);
+    const vids = $$('video.scrub', fly).map(v => {
+      const [a, b] = v.dataset.range.split(' ').map(Number);
+      return { v, a, b, want: 0 };
     });
-    const scrollTo = i => track.scrollTo({ left: cards[i].offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: reduced ? 'auto' : 'smooth' });
-    function go(i, user) {
-      idx = (i + cards.length) % cards.length; t0 = performance.now();
-      dots.forEach((d, j) => { d.classList.toggle('on', j === idx); d.querySelector('i').style.setProperty('--p', 0); });
-      cards.forEach((c, j) => { const v = $('video', c); if (!v) return; j === idx && inView ? v.play().catch(() => {}) : v.pause(); });
-      if (user !== undefined) scrollTo(idx);
-    }
-    function tick(now) {
-      if (running && inView) {
-        const dwell = (parseFloat(cards[idx].dataset.dwell) || 6) * 1000;
-        const p = Math.min(1, (now - t0) / dwell);
-        dots[idx].querySelector('i').style.setProperty('--p', p);
-        if (p >= 1) go(idx + 1, false);
-      } else t0 = now - (parseFloat(dots[idx].querySelector('i').style.getPropertyValue('--p')) || 0) * (parseFloat(cards[idx].dataset.dwell) || 6) * 1000;
-      raf = requestAnimationFrame(tick);
-    }
-    const setRun = r => { running = r; $('#hlPlayIcon').setAttribute('d', r ? PAUSE : PLAY); playBtn.setAttribute('aria-label', r ? 'Pause highlights' : 'Play highlights'); };
-    playBtn.addEventListener('click', () => setRun(!running));
-    // manual swipe picks up the nearest card
-    let st; track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => {
-      const x = track.scrollLeft, near = cards.reduce((b, c, i) => Math.abs(c.offsetLeft - x - parseFloat(getComputedStyle(track).paddingLeft)) < Math.abs(cards[b].offsetLeft - x - parseFloat(getComputedStyle(track).paddingLeft)) ? i : b, 0);
-      if (near !== idx) go(near);
-    }, 120); }, { passive: true });
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; go(idx); }, { threshold: .35 }).observe(track);
-    setRun(running); go(0); raf = requestAnimationFrame(tick);
-  }
-
-  // ---- Closer-look tabs: both clips seek to the tab's start time and play in sync
-  const tabs = $('#lookTabs');
-  if (tabs) {
-    const vids = $$('.look-v'), cap = $('#lookCap');
-    const show = b => {
-      $$('button', tabs).forEach(x => x.setAttribute('aria-pressed', x === b));
-      cap.innerHTML = b.dataset.cap;
-      vids.forEach(v => { v.currentTime = parseFloat(b.dataset.t) || 0; v.play().catch(() => {}); });
+    let pending = false;
+    const progress = () => {
+      const r = fly.getBoundingClientRect(), span = fly.offsetHeight - innerHeight;
+      return Math.min(1, Math.max(0, -r.top / span));
     };
-    tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b); });
-    new IntersectionObserver(([e]) => vids.forEach(v => e.isIntersecting && !reduced ? v.play().catch(() => {}) : v.pause()), { threshold: .3 }).observe($('.pair'));
-    vids[0].addEventListener('loadedmetadata', () => show($('[aria-pressed=true]', tabs)), { once: true });
+    const render = () => {
+      pending = false;
+      const p = progress();
+      beats.forEach(b => b.classList.toggle('on', p >= +b.dataset.from && p < +b.dataset.to));
+      flyBar.style.transform = `scaleX(${p})`;
+      // the mission clip cross-fades in with the scroll across its data-fade range
+      const m = vids.find(x => x.v.classList.contains('fly-m'));
+      if (m) {
+        const [f0, f1] = (m.v.dataset.fade || `${m.a} ${m.a}`).split(' ').map(Number);
+        const o = f1 > f0 ? Math.min(1, Math.max(0, (p - f0) / (f1 - f0))) : +(p >= f0);
+        m.v.style.opacity = o;
+        fly.classList.toggle('mission', o > 0.5);
+      }
+      if (reduced) return;
+      vids.forEach(x => {
+        if (!x.v.duration) return;
+        x.want = Math.min(1, Math.max(0, (p - x.a) / (x.b - x.a))) * (x.v.duration - 0.05);
+        if (!x.v.seeking && Math.abs(x.v.currentTime - x.want) > 0.02) x.v.currentTime = x.want;
+      });
+    };
+    vids.forEach(x => {
+      // a seek that lands late catches up with the newest scroll position
+      x.v.addEventListener('seeked', () => { if (Math.abs(x.v.currentTime - x.want) > 0.05) x.v.currentTime = x.want; });
+      x.v.addEventListener('loadedmetadata', render);
+    });
+    const onScroll = () => { if (!pending) { pending = true; requestAnimationFrame(render); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    // Fetch each clip as a blob shortly before the section arrives: a blob is always
+    // seekable, even on static servers that ignore HTTP range requests.
+    const load = v => {
+      const src = v.dataset.src, use = u => { v.src = u; v.load(); };
+      fetch(src).then(r => (r.ok ? r.blob() : Promise.reject())).then(b => use(URL.createObjectURL(b))).catch(() => use(src));
+    };
+    if (!reduced) {
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); vids.forEach(x => load(x.v)); } }, { rootMargin: '150% 0px' });
+      near.observe(fly);
+    }
+    render();
   }
 
-  // ---- Film dialog
-  const film = $('#film'), fv = $('video', film);
-  $$('[data-film]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); fv.src = a.getAttribute('href'); film.showModal(); fv.play().catch(() => {});
-  }));
-  const closeFilm = () => { fv.pause(); film.close(); };
-  $('.film-x', film).addEventListener('click', closeFilm);
-  film.addEventListener('close', () => fv.pause());
+  // ---- Tabbed stages: one video per block; each tab swaps the clip and its caption.
+  // When a clip ends the next tab plays, so the block tells its story on its own.
+  $$('[data-tabs]').forEach(block => {
+    const btns = $$('.seg button', block), v = $('.stage video', block);
+    let inView = false;
+    const show = (b, play) => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      $$('[data-cap]', block).forEach(c => (c.hidden = c.id !== b.dataset.for));
+      if (v.getAttribute('src') !== b.dataset.src) { v.poster = b.dataset.poster || ''; v.src = b.dataset.src; }
+      else v.currentTime = 0;
+      if (play) v.play().catch(() => {});
+    };
+    $('.seg', block).addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b, true); });
+    v.addEventListener('ended', () => {
+      const i = btns.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+      show(btns[(i + 1) % btns.length], inView && !reduced);
+    });
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      inView && !reduced ? v.play().catch(() => {}) : v.pause();
+    }, { threshold: .4 }).observe(v);
+  });
+
+  // ---- Inline clips play only while on screen
+  const vio = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting && !reduced ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: .35 });
+  $$('video[data-inview]').forEach(v => vio.observe(v));
+
+  // ---- Explore the school: each button is one run of one robot (data-robot); clips live in
+  // media/explore/. The list shows only the selected robot's runs; its first run opens.
+  const ex = $('#explorer');
+  if (ex) {
+    const v = $('#exV'), cap = $('#exCap'), box = $('.ex-video', ex), items = $$('.ex-item', ex), robots = $$('.ex-robot button', ex);
+    const NAME = { g1: 'Unitree G1 with GEAR-SONIC', spot: 'Spot with ReLIC' };
+    let robot = 'g1', cur = null, inView = false;
+    const show = it => {
+      cur = it;
+      const d = it.dataset;
+      items.forEach(x => x.setAttribute('aria-pressed', x === it));
+      box.style.aspectRatio = d.ar || '16/9';
+      v.poster = `media/explore/${d.id}.jpg`;
+      v.src = `media/explore/${d.id}.mp4`;
+      v.setAttribute('aria-label', `${d.title}, ${NAME[d.robot]} plus BOLT. Modes chosen: ${d.modes}.`);
+      cap.innerHTML = `<p><b>${d.title}.</b> ${d.detail}.${d.note ? ` <span class="ex-note">${d.note}</span>` : ''}</p>` +
+        `<p class="ex-modes"><span>BOLT chose</span> ${d.modes}</p>`;
+      if (inView && !reduced) v.play().catch(() => {});
+    };
+    const setRobot = r => {
+      robot = r;
+      robots.forEach(b => b.setAttribute('aria-pressed', b.dataset.robot === r));
+      items.forEach(it => (it.hidden = it.dataset.robot !== r));
+      $$('.ex-group', ex).forEach(g => (g.hidden = !g.querySelector('.ex-item:not([hidden])')));
+      show(items.find(it => it.dataset.robot === r));
+    };
+    items.forEach(it => it.addEventListener('click', () => show(it)));
+    robots.forEach(b => b.addEventListener('click', () => setRobot(b.dataset.robot)));
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; inView && !reduced ? v.play().catch(() => {}) : v.pause(); }, { threshold: .35 }).observe(v);
+    setRobot(robot);
+  }
 
   // ---- FAQ expand all
   const all = $('#faqAll');

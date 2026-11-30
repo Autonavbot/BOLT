@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- EDIT: page title + description -->
-<title>Project Name</title>
-<meta name="description" content="One-sentence description of the project.">
+<title>BOLT: your robot can already crawl. It just doesn't know when.</title>
+<meta name="description" content="BOLT is a decision layer that looks at the scene and picks walk, crouch, crawl or sidestep for the controller a robot already has, in real time, with no retraining.">
+<meta property="og:title" content="BOLT: diverse behaviors without retraining the controller">
+<meta property="og:description" content="A decision layer that picks walk, crouch, crawl or sidestep from what the robot sees. In real time. No retraining.">
+<meta property="og:image" content="media/hero_poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,23 +19,24 @@
 
 <!-- ================= NAV ================= -->
 <nav class="nav" aria-label="Project">
-  <a class="nav-title" href="#top">Project Name</a>
+  <a class="nav-title" href="#top"><svg class="bolt-ico" viewBox="0 0 12 18" aria-hidden="true"><path d="M7.6 0 0 10.2h4.6L3.4 18 12 7.2H7.1z" fill="currentColor"/></svg>BOLT</a>
   <div class="explore">
     <button class="pill out" id="exploreBtn" type="button" aria-expanded="false" aria-controls="exploreMenu">Explore</button>
     <div class="explore-menu" id="exploreMenu" hidden>
-      <a href="#highlights">Highlights</a>
-      <a href="#overview">Overview</a>
-      <a href="#method">How it works</a>
-      <a href="#closer">Take a closer look</a>
-      <a href="#results">Results</a>
-      <a href="#why">Why it works</a>
-      <a href="#compare">Side by side</a>
-      <a href="#faq">Questions</a>
+      <a href="#school">The school and the mission</a>
+      <a href="#fails">What everyone else does</a>
+      <a href="#why">Why they fail</a>
+      <a href="#retrain">Why not retrain?</a>
+      <a href="#method">How BOLT works</a>
+      <a href="#controllers">Any controller</a>
+      <a href="#explore">Explore the school</a>
+      <a href="#sweeps">Stress tests</a>
+      <a href="#real">Real robot</a>
       <a href="#cite">Paper and citation</a>
     </div>
   </div>
-  <a class="pill out hide-sm" href="#">Paper</a>
-  <a class="pill solid" href="#closer">Watch</a>
+  <!-- EDIT: paper link -->
+  <a class="pill solid" href="#cite">Paper</a>
 </nav>
 
 <main id="main">
@@ -41,199 +44,272 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow rv">Project Name</p>
-    <h1 class="hx rv">A bold one-line claim <br>about your work.</h1>
-    <p class="hero-sub rv">A short subtitle that says what it is, in plain words.</p>
+    <p class="eyebrow rv">BOLT</p>
+    <h1 class="hx rv">Your robot can already crawl. <br>It just doesn't know when.</h1>
+    <p class="hero-sub rv">BOLT looks at the scene and picks walk, crouch, crawl or sidestep for the controller you already have. In real time, with no retraining.</p>
   </div>
   <div class="wrap-mid hero-stage">
     <div class="ph media rv">
-      <!-- EDIT: hero video. hero_sm.mp4 is served to phones by site.js -->
-      <video id="heroV" src="media/hero.mp4" data-src-sm="media/hero_sm.mp4" poster="media/hero_poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Camera flythrough of a school building."></video>
+      <video id="heroV" src="media/hero.mp4" data-src-sm="media/hero_sm.mp4" poster="media/hero_poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Illustration: a humanoid walks toward a low bar and stops. The BOLT decision layer weighs walk, sidestep, crouch and crawl, picks crouch, and the robot crouches under the bar."></video>
       <button class="vbtn" id="heroBtn" type="button" aria-label="Pause the video"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg></button>
     </div>
-    <div class="buy">
-      <p>Headline result in one line.<span>A smaller line of context underneath.</span></p>
-      <a class="cta" href="#">Paper</a>
+  </div>
+</section>
+
+<!-- ================= THE SCHOOL + THE MISSION (one scroll-driven story) =================
+     Scroll progress p runs 0..1 over the section. Each .scrub video plays its full length
+     while p is inside its data-range; the mission video cross-fades in across its data-fade range.
+     Each beat shows while p is in [data-from, data-to). -->
+<section class="fly" id="school" aria-label="The school and the mission">
+  <div class="fly-sticky">
+    <video id="flyV" class="scrub" data-range="0 .42" data-src="media/school_fly.mp4" poster="media/school_fly_poster.jpg" muted playsinline preload="none" aria-hidden="true"></video>
+    <video id="flyM" class="scrub fly-m" data-range=".42 1" data-fade=".37 .45" data-src="media/stakes.mp4" poster="media/stakes_poster.jpg" muted playsinline preload="none" aria-label="A humanoid faces pallets blocking a damaged school corridor; a close-up shows the low gap under them; behind it, people wait in a dark classroom."></video>
+    <div class="fly-shade" aria-hidden="true"></div>
+    <div class="fly-beats">
+      <div class="beat" data-from="0" data-to=".13"><p class="eyebrow">The mission</p><h2>This is a school.</h2><p>The robot has to make its way through it.</p></div>
+      <div class="beat" data-from=".13" data-to=".26"><h2>Part of it has collapsed.</h2><p>Doors are off their hinges. Slabs have fallen across the corridors. There is debris on every floor.</p></div>
+      <div class="beat" data-from=".26" data-to=".38"><h2>Every room is a different obstacle.</h2><p>Some you can walk under. Others you have to crouch under, crawl under or sidestep through.</p></div>
+      <div class="beat wide" data-from=".40" data-to=".62"><h2>In one of these rooms, the corridor is blocked.</h2><p>Pallets have come down across the way to a classroom.</p></div>
+      <div class="beat wide" data-from=".63" data-to=".80"><h2>The only way in is under the debris.</h2><p><b>Walking won't work. The robot has to crawl, and it has to decide to crawl on its own.</b></p></div>
+      <div class="beat wide" data-from=".81" data-to="2"><h2>And on the other side, people are trapped.</h2></div>
     </div>
+    <div class="fly-bar" aria-hidden="true"><i id="flyProg"></i></div>
   </div>
 </section>
 
-<!-- ================= HIGHLIGHTS (carousel) ================= -->
-<section class="sec band clip" id="highlights" aria-roledescription="carousel" aria-label="Highlights">
-  <div class="wrap headrow">
-    <h2 class="hl-head rv">Get the highlights.</h2>
-    <a class="lnk rv" href="media/hero.mp4" data-film>Watch the film <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7.2 5.8v6.4l5-3.2z" fill="currentColor"/></svg></a>
-  </div>
-  <div class="track" id="hlTrack">
-    <article class="hcard" aria-roledescription="slide" aria-label="1 of 3" data-dwell="7">
-      <h3>First highlight, line one.<br>And a short line two.</h3>
-      <div class="ph media"><video src="media/hero_sm.mp4#t=0" muted playsinline loop preload="metadata"></video></div>
-    </article>
-    <article class="hcard" aria-roledescription="slide" aria-label="2 of 3" data-dwell="7">
-      <h3>Second highlight, line one.<br>And a short line two.</h3>
-      <div class="ph media"><video src="media/hero_sm.mp4#t=15" muted playsinline loop preload="metadata"></video></div>
-    </article>
-    <article class="hcard" aria-roledescription="slide" aria-label="3 of 3" data-dwell="7">
-      <h3>Third highlight, line one.<br>And a short line two.</h3>
-      <div class="ph media"><video src="media/hero_sm.mp4#t=30" muted playsinline loop preload="metadata"></video></div>
-    </article>
-  </div>
-  <div class="pager-row">
-    <div class="pager" id="hlPager" role="group" aria-label="Choose a highlight"></div>
-    <button class="playbtn" id="hlPlay" type="button" aria-label="Pause highlights"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="hlPlayIcon" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg></button>
-  </div>
-</section>
-
-<!-- ================= OVERVIEW (story section) ================= -->
-<section class="sec" id="overview">
+<!-- ================= WHAT EVERYONE ELSE DOES (tabs) ================= -->
+<section class="sec band" id="fails">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Overview</p>
-    <h2 class="hx rv">Short claim. <br>Second beat.</h2>
-    <p class="lede rv">Two or three sentences that explain the problem and your idea. Keep it plain. <b>End with the single sentence you want people to remember.</b></p>
+    <p class="eyebrow rv">What everyone else does</p>
+    <h2 class="hx rv">Eight methods. <br>None got through.</h2>
+    <p class="lede rv">We gave this scene to eight methods from three families of approaches, five trials each. <b>None of them reached the people. BOLT reached them every time.</b></p>
   </div>
-  <div class="wrap render rv">
-    <div class="ph">Image or video · 21:9 on desktop, 4:5 on phone</div>
-  </div>
-  <div class="wrap split">
-    <p class="copy rv">A supporting paragraph for the figure above. <b>Bold the key phrase</b> and keep the rest grey, so the eye lands on the point.</p>
-    <div class="ratio rv">
-      <div>
-        <p class="ratio-n">&gt;50×</p>
-        <p class="ratio-l">faster than the baseline</p>
-        <div class="bars">
-          <div class="bar" style="--w:2%;--c:var(--blue)"><b>Ours</b><span>3 h</span><i></i></div>
-          <div class="bar" style="--w:100%"><b>Baseline</b><span>168 h</span><i></i></div>
-        </div>
-      </div>
-      <div>
-        <p class="ratio-n">10×</p>
-        <p class="ratio-l">less of some other cost</p>
-        <div class="bars">
-          <div class="bar" style="--w:10%;--c:var(--blue)"><b>Ours</b><span>1 unit</span><i></i></div>
-          <div class="bar" style="--w:100%"><b>Baseline</b><span>10 units</span><i></i></div>
-        </div>
-      </div>
+  <div class="wrap-mid tabs" data-tabs>
+    <div class="seg rv" role="group" aria-label="Choose an approach">
+      <button type="button" aria-pressed="true" data-src="media/fail_costmap.mp4" data-poster="media/fail_costmap_poster.jpg" data-for="cap-cost">Cost-map navigation</button>
+      <button type="button" aria-pressed="false" data-src="media/fail_generalist.mp4" data-poster="media/fail_generalist_poster.jpg" data-for="cap-gen">Generalist policies</button>
+      <button type="button" aria-pressed="false" data-src="media/fail_highlevel.mp4" data-poster="media/fail_highlevel_poster.jpg" data-for="cap-hl">Rule-based selection</button>
+      <button type="button" aria-pressed="false" data-src="media/bolt_rescue.mp4" data-poster="media/bolt_rescue_poster.jpg" data-for="cap-bolt" class="seg-bolt">With BOLT</button>
     </div>
+    <div class="ph media stage rv"><video src="media/fail_costmap.mp4" poster="media/fail_costmap_poster.jpg" muted playsinline preload="metadata"></video></div>
+    <div class="tab-cap" id="cap-cost" data-cap><span class="score bad">0 of 15</span><p><b>VAMOS, STEPP and TravBlox.</b> They plan a path and a speed for the controller. The robot walks upright into the pallets, or finds no path and gives up.</p></div>
+    <div class="tab-cap" id="cap-gen" data-cap hidden><span class="score bad">0 of 10</span><p><b>PHP, retrained with a crouch skill, and URMA.</b> One policy trained for many terrains. Both walk into the pallets, and PHP falls in 4 of 5 trials.</p></div>
+    <div class="tab-cap" id="cap-hl" data-cap hidden><span class="score bad">0 of 15</span><p><b>Stock SONIC and two of our own ablations.</b> It only walks, or only changes gait and speed, or a hand-written rule picks crouch when the gap needs a crawl.</p></div>
+    <div class="tab-cap" id="cap-bolt" data-cap hidden><span class="score good">5 of 5</span><p><b>SONIC + BOLT.</b> BOLT sees the gap, selects crawl, and the robot reaches the people. The controller was not retrained.</p></div>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
-<section class="sec band" id="method">
+<!-- ================= WHY THEY FAIL ================= -->
+<section class="sec" id="why">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">How it works</p>
-    <h2 class="hx rv">One loop. <br>Four steps.</h2>
-    <p class="lede rv">One sentence that describes the method at a high level.</p>
+    <p class="eyebrow rv">Why they fail</p>
+    <h2 class="hx rv">The skills are already there. <br>Nothing chooses them.</h2>
+    <p class="lede rv">Modern whole-body controllers can already walk, crouch, crawl and sidestep. But a navigation stack only sends a speed and a direction, so the controller does the default thing and walks. <b>What's missing is one decision: which mode does this scene need?</b></p>
   </div>
-  <div class="wrap steps">
-    <div class="step rv"><h3>Collect</h3><p>What happens in step one.</p></div>
-    <div class="step rv"><h3>Fit</h3><p>What happens in step two.</p></div>
-    <div class="step rv"><h3>Imagine</h3><p>What happens in step three.</p></div>
-    <div class="step rv"><h3>Update</h3><p>What happens in step four, which feeds back to step one.</p></div>
+  <div class="wrap pair">
+    <figure class="rv">
+      <div class="ph media still"><img src="media/modes.jpg" alt="Four poses of the same humanoid controller: walk, crouch, crawl and sidestep." loading="lazy"></div>
+      <figcaption><b>Already learned.</b> One controller, four behavior modes.</figcaption>
+    </figure>
+    <figure class="rv">
+      <div class="ph media still"><img src="media/problem.jpg" alt="Diagram: camera feeds navigation, which sends only speed and direction to the controller. Walk is used by default; crouch, crawl and sidestep are available but not used." loading="lazy"></div>
+      <figcaption><b>Never used.</b> Speed and direction alone always mean walk.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ================= CLOSER LOOK (tabs) ================= -->
-<section class="sec" id="closer">
+<!-- ================= WHY NOT RETRAIN ================= -->
+<section class="sec band" id="retrain">
   <div class="wrap-copy story-head">
-    <h2 class="hx rv">Take a closer look.</h2>
+    <p class="eyebrow rv">The obvious fix</p>
+    <h2 class="hx rv">Retrain it? <br>172 GPU-hours. Still zero.</h2>
+    <p class="lede rv">We took PHP, a teacher-student RL policy, and retrained it with a crouch skill. It crouches in the environment it was trained in. In the unseen school it doesn't crouch, and it falls. <b>A wider camera, more clutter and longer training still got zero.</b></p>
   </div>
-  <div class="wrap">
-    <div class="seg rv" id="lookTabs" role="group" aria-label="Choose a scenario">
-      <button type="button" aria-pressed="true" data-t="0" data-cap="<b>Scenario A.</b> One sentence about what to watch for.">Scenario A</button>
-      <button type="button" aria-pressed="false" data-t="15" data-cap="<b>Scenario B.</b> One sentence about what to watch for.">Scenario B</button>
-      <button type="button" aria-pressed="false" data-t="30" data-cap="<b>Scenario C.</b> One sentence about what to watch for.">Scenario C</button>
-    </div>
-    <div class="pair rv">
-      <figure>
-        <div class="ph media"><video class="look-v" src="media/hero_sm.mp4" muted playsinline loop preload="metadata"></video></div>
-        <figcaption><b>Baseline</b> · label for the left clip</figcaption>
-      </figure>
-      <figure>
-        <div class="ph media"><video class="look-v" src="media/hero_sm.mp4" muted playsinline loop preload="metadata"></video></div>
-        <figcaption><b>Ours</b> · label for the right clip</figcaption>
-      </figure>
-    </div>
-    <p class="tab-cap" id="lookCap"><b>Scenario A.</b> One sentence about what to watch for.</p>
-  </div>
-</section>
-
-<!-- ================= RESULTS (table) ================= -->
-<section class="sec band" id="results">
-  <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Results</p>
-    <h2 class="hx rv">179. 25. None.</h2>
-    <p class="lede rv">A sentence that reads the numbers for the reader. <b>Say the conclusion outright.</b></p>
+  <div class="wrap-mid render wide rv">
+    <div class="ph media"><video src="media/php_retrain.mp4" poster="media/php_retrain_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="Left: retrained PHP crouches under slabs in its training environment. Right: in the unseen school overhang it does not crouch and falls."></video></div>
   </div>
   <div class="wrap-mid">
     <div class="ftile rv">
       <table class="ftable">
-        <caption>Main results per task group</caption>
-        <thead><tr><th scope="col">Group</th><th scope="col">Baseline A</th><th scope="col">Baseline B</th><th scope="col">Ours</th></tr></thead>
+        <caption>Retraining PHP: training time and success on the unseen 1.10 m overhang</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Training for crouch</th><th scope="col">Train time</th><th scope="col">Unseen overhang</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Task group 1</th><td>22</td><td>2</td><td class="best">0</td></tr>
-          <tr><th scope="row">Task group 2</th><td>44</td><td>1</td><td class="best">0</td></tr>
-          <tr><th scope="row">Task group 3</th><td>9</td><td>0</td><td class="best">0</td></tr>
-          <tr><th scope="row">Task group 4</th><td>28</td><td>8</td><td class="best">0</td></tr>
+          <tr><th scope="row">PHP, released</th><td>none</td><td>–</td><td class="bad">0 / 20</td></tr>
+          <tr><th scope="row">PHP, retrained for crouch</th><td>full retraining</td><td>121 GPU-h</td><td class="bad">0 / 94</td></tr>
+          <tr><th scope="row" class="sub">+ wider camera</th><td>+4k iterations</td><td>+14 GPU-h</td><td class="bad">0 / 45</td></tr>
+          <tr><th scope="row" class="sub">+ cluttered training scenes</th><td>+5k iterations</td><td>+19 GPU-h</td><td class="bad">0 / 52</td></tr>
+          <tr><th scope="row" class="sub">+ longer training</th><td>+5k iterations</td><td>+18 GPU-h</td><td class="bad">0 / 52</td></tr>
         </tbody>
-        <tfoot><tr><th scope="row">Total</th><td>103</td><td>11</td><td class="best">0</td></tr></tfoot>
+        <tfoot><tr><th scope="row">All PHP variants</th><td></td><td>172 GPU-h</td><td class="bad">0 / 263</td></tr></tfoot>
       </table>
-      <p class="fnote">A note on how the table was measured.</p>
+      <p class="fnote">Training time only; data collection is not included. "+" rows continue from an earlier retrained PHP.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= WHY IT WORKS (stat tiles) ================= -->
-<section class="sec" id="why">
+<!-- ================= HOW BOLT WORKS ================= -->
+<section class="sec" id="method">
   <div class="wrap-copy story-head">
-    <h2 class="hx rv">Why it works.</h2>
+    <p class="eyebrow rv">How BOLT works</p>
+    <h2 class="hx rv">See. Predict. Choose. <br>Four times a second.</h2>
+    <p class="lede rv">BOLT sits between navigation and a frozen controller. It doesn't move the robot itself. It chooses which of the controller's existing modes to run. <b>The controller is never retrained.</b></p>
   </div>
-  <div class="wrap tiles">
-    <div class="tile rv"><h3>First reason, as a claim</h3><p class="num">0.01</p><p><b>What the number is.</b> A line of context.</p></div>
-    <div class="tile rv"><h3>Second reason, as a claim</h3><p class="num">&gt;10×</p><p><b>What the number is.</b> A line of context.</p></div>
-    <div class="tile rv"><h3>Third reason, as a claim</h3><p class="num">~64×</p><p><b>What the number is.</b> A line of context.</p></div>
+  <div class="wrap steps">
+    <div class="step rv"><h3>See the scene</h3><p>RGB&#8209;D frames give the free height, the gap width and the ground ahead.</p></div>
+    <div class="step rv"><h3>Know the robot</h3><p>The robot model and a short controller self-test tell BOLT how low the robot can go and which modes it has.</p></div>
+    <div class="step rv"><h3>Predict each mode</h3><p>An ensemble of five outcome models predicts, for every mode, success, falls, contact, stalls and progress.</p></div>
+    <div class="step rv"><h3>Choose in real time</h3><p>It runs the best-scoring mode, penalizing uncertainty and fall risk, every 0.25 s. The controller runs at 50 Hz underneath.</p></div>
+  </div>
+  <div class="wrap render wide rv">
+    <div class="ph media fit"><video src="media/method.mp4" poster="media/method_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="Animated architecture: inputs (RGB-D, joint history, robot model, self-test) feed an outcome model; mode selection scores each mode; the frozen controller executes. In real time BOLT switches from walk to crouch."></video></div>
   </div>
 </section>
 
-<!-- ================= SIDE BY SIDE ================= -->
-<section class="sec band" id="compare">
+<!-- ================= ANY CONTROLLER ================= -->
+<section class="sec band" id="controllers">
   <div class="wrap-copy story-head">
-    <h2 class="hx rv">Side by side.</h2>
+    <p class="eyebrow rv">Any controller</p>
+    <h2 class="hx rv">Plug it into the controller <br>you already have.</h2>
+    <p class="lede rv">SONIC, AMO and GR00T are blind controllers. On their own, none of them gets under the overhang. BOLT adds RGB&#8209;D and chooses their modes <b>without retraining any of them.</b></p>
+  </div>
+  <div class="wrap-mid render wide rv">
+    <div class="ph media fit"><video src="media/controllers.mp4" poster="media/controllers_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="Top row: SONIC, AMO and GR00T alone get stuck at the overhang. Bottom row: with BOLT, SONIC crawls, AMO bends low and GR00T crouches through."></video></div>
   </div>
   <div class="wrap-copy sbs rv">
-    <div class="sbs-h"><b>Baseline</b><span>prior work</span></div>
-    <div class="sbs-h"><b>Ours</b><span>this paper</span></div>
-    <div class="sbs-row"><h4>Hardware</h4><div><b>128</b><span>GPUs</span></div><div class="win"><b>1</b><span>GPU</span></div></div>
-    <div class="sbs-row"><h4>Training time</h4><div><b>168 h</b><span>7 days</span></div><div class="win"><b>3 h</b><span>one afternoon</span></div></div>
-    <div class="sbs-row"><h4>Success rate</h4><div><b>82%</b><span>on benchmark</span></div><div class="win"><b>97%</b><span>on benchmark</span></div></div>
+    <div class="sbs-h"><b>Controller alone</b><span>blind</span></div>
+    <div class="sbs-h"><b>+ BOLT</b><span>no retraining</span></div>
+    <div class="sbs-row"><h4>SONIC</h4><div><b>0 / 3</b><span>stuck</span></div><div class="win"><b>20 / 20</b><span>crawls</span></div></div>
+    <div class="sbs-row"><h4>AMO</h4><div><b>0 / 3</b><span>stuck</span></div><div class="win"><b>3 / 3</b><span>bends low</span></div></div>
+    <div class="sbs-row"><h4>GR00T</h4><div><b>0 / 3</b><span>stuck</span></div><div class="win"><b>3 / 3</b><span>crouches</span></div></div>
+  </div>
+</section>
+
+<!-- ================= EXPLORE THE SCHOOL =================
+     Clips in media/explore/ (web copies of media/modes/modes). The label in each clip is the
+     mode BOLT chose at that moment, read from the run's own decision log. Each button carries
+     its robot; the list shows only the selected robot's runs. -->
+<section class="sec" id="explore">
+  <div class="wrap-copy story-head">
+    <p class="eyebrow rv">Explore the school</p>
+    <h2 class="hx rv">Two robots. One BOLT. <br>Watch it choose.</h2>
+    <p class="lede rv">Every clip is labelled live with the behavior mode BOLT picked at that moment: walk, crouch, crawl or side-step. <b>The humanoid and the quadruped get the same decision layer on top of their own controllers, and neither controller is retrained.</b></p>
+  </div>
+  <div class="wrap explorer rv" id="explorer">
+    <div class="ex-stage">
+      <div class="seg ex-robot" role="group" aria-label="Choose a robot">
+        <button type="button" aria-pressed="true" data-robot="g1">Humanoid · G1</button>
+        <button type="button" aria-pressed="false" data-robot="spot">Quadruped · Spot</button>
+      </div>
+      <div class="ph media ex-video"><video id="exV" muted playsinline loop preload="metadata"></video></div>
+      <div class="ex-cap" id="exCap" aria-live="polite"></div>
+    </div>
+    <div class="ex-list" role="group" aria-label="Choose a run">
+      <div class="ex-group">
+        <h3>Get under</h3>
+        <button type="button" class="ex-item" data-robot="g1" data-id="g1_getunder_crouch" data-ar="16/9" data-title="High doorway" data-detail="Lintel at 1.30 m" data-modes="walk → crouch" data-note="">High doorway<span>walk → crouch</span></button>
+        <button type="button" class="ex-item" data-robot="g1" data-id="g1_getunder_handcrawl" data-ar="16/9" data-title="Door frame on two cabinets" data-detail="Underside at 0.91 m" data-modes="walk → hand crawl" data-note="">Door frame on two cabinets<span>walk → hand crawl</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_getunder_crouch" data-ar="16/9" data-title="Wardrobe on two cabinets" data-detail="Underside at 0.91 m, never seen in training" data-modes="walk → crouch" data-note="">Wardrobe on two cabinets<span>walk → crouch</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_getunder_crawl" data-ar="16/9" data-title="Door frame on two cabinets" data-detail="Underside at 0.91 m" data-modes="walk → crouch → crawl (body low)" data-note="">Door frame on two cabinets<span>walk → crouch → crawl (body low)</span></button>
+      </div>
+      <div class="ex-group">
+        <h3>Step over</h3>
+        <button type="button" class="ex-item" data-robot="g1" data-id="g1_stepover_crawl" data-ar="16/9" data-title="Broken door on the floor" data-detail="18 cm high" data-modes="walk → hand crawl ⇄ elbow crawl" data-note="">Broken door on the floor<span>walk → hand crawl ⇄ elbow crawl</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_stepover_door" data-ar="16/9" data-title="Broken door on the floor" data-detail="18 cm high" data-modes="walk → crawl (body low)" data-note="">Broken door on the floor<span>walk → crawl (body low)</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_stepover_lamp" data-ar="16/9" data-title="Fallen ceiling lamp" data-detail="9 cm high" data-modes="walk" data-note="">Fallen ceiling lamp<span>walk</span></button>
+      </div>
+      <div class="ex-group">
+        <h3>Squeeze through</h3>
+        <button type="button" class="ex-item" data-robot="g1" data-id="g1_squeeze_sidestep" data-ar="16/9" data-title="Passage between lockers" data-detail="0.75 m wide" data-modes="walk → side-step" data-note="">Passage between lockers<span>walk → side-step</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_squeeze" data-ar="16/9" data-title="Passage between lockers" data-detail="0.75 m wide" data-modes="walk" data-note="">Passage between lockers<span>walk</span></button>
+      </div>
+      <div class="ex-group">
+        <h3>Slippery floors</h3>
+        <button type="button" class="ex-item" data-robot="g1" data-id="g1_slippery_oil" data-ar="16/9" data-title="Oil spill in the gym" data-detail="Friction μ = 0.09" data-modes="walk → hand crawl" data-note="2× speed">Oil spill in the gym<span>walk → hand crawl</span></button>
+        <button type="button" class="ex-item" data-robot="g1" data-id="g1_slippery_wettile" data-ar="16/9" data-title="Wet tiles" data-detail="Friction μ = 0.20" data-modes="walk → side-step" data-note="">Wet tiles<span>walk → side-step</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_slippery_oil" data-ar="16/9" data-title="Oil spill in the gym" data-detail="Friction μ = 0.09" data-modes="walk" data-note="">Oil spill in the gym<span>walk</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_slippery_wettile" data-ar="16/9" data-title="Wet tiles" data-detail="Friction μ = 0.15" data-modes="walk" data-note="">Wet tiles<span>walk</span></button>
+      </div>
+      <div class="ex-group">
+        <h3>Ramp</h3>
+        <button type="button" class="ex-item" data-robot="g1" data-id="g1_ramp" data-ar="16/9" data-title="Gym course ramp" data-detail="Ramp and deck in the gym" data-modes="hand crawl" data-note="">Gym course ramp<span>hand crawl</span></button>
+        <button type="button" class="ex-item" data-robot="spot" data-id="spot_ramp" data-ar="16/9" data-title="Gym course ramp" data-detail="Ramp and deck in the gym" data-modes="walk → crawl (body low) → crouch" data-note="">Gym course ramp<span>walk → crawl (body low) → crouch</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRESS TESTS (tabs) ================= -->
+<section class="sec band" id="sweeps">
+  <div class="wrap-copy story-head">
+    <p class="eyebrow rv">Stress tests</p>
+    <h2 class="hx rv">Pushed until it breaks.</h2>
+    <p class="lede rv">We made the scenes harder step by step: lower overhangs, narrower gaps, slicker floors, rougher ground. <b>Here is where BOLT holds, and where it stops.</b></p>
+  </div>
+  <div class="wrap-mid tabs" data-tabs>
+    <div class="seg rv" role="group" aria-label="Choose a stress test">
+      <button type="button" aria-pressed="true" data-src="media/sweep_height.mp4" data-poster="media/sweep_height_poster.jpg" data-for="cap-h">Overhead height</button>
+      <button type="button" aria-pressed="false" data-src="media/sweep_gap.mp4" data-poster="media/sweep_gap_poster.jpg" data-for="cap-g">Gap width</button>
+      <button type="button" aria-pressed="false" data-src="media/sweep_friction.mp4" data-poster="media/sweep_friction_poster.jpg" data-for="cap-f">Friction</button>
+      <button type="button" aria-pressed="false" data-src="media/sweep_terrain.mp4" data-poster="media/sweep_terrain_poster.jpg" data-for="cap-t">Terrain</button>
+    </div>
+    <div class="ph media stage fit rv"><video src="media/sweep_height.mp4" poster="media/sweep_height_poster.jpg" muted playsinline preload="metadata"></video></div>
+    <div class="tab-cap" id="cap-h" data-cap>
+      <p><b>Overhangs in the unseen school, from 1.30 m down to 0.65 m.</b> BOLT crawls and reaches the goal at every height. One run per level.</p>
+      <div class="levels"><span class="lv ok"><b>1.30 m</b>reached</span><span class="lv ok"><b>1.10 m</b>reached</span><span class="lv ok"><b>0.90 m</b>reached</span><span class="lv ok"><b>0.75 m</b>reached</span><span class="lv ok"><b>0.65 m</b>reached</span></div>
+    </div>
+    <div class="tab-cap" id="cap-g" data-cap hidden>
+      <p><b>Office gaps, 20 trials each.</b> On wide gaps BOLT walks. On narrow ones it switches to sidestep. At 0.30 m it mostly gets stuck.</p>
+      <div class="levels"><span class="lv ok"><b>0.60 m</b>20/20</span><span class="lv ok"><b>0.50 m</b>20/20</span><span class="lv ok"><b>0.40 m</b>17/20</span><span class="lv mid"><b>0.35 m</b>11/20</span><span class="lv low"><b>0.30 m</b>4/20</span></div>
+    </div>
+    <div class="tab-cap" id="cap-f" data-cap hidden>
+      <p><b>Oily floors, 20 trials per friction level.</b> BOLT holds down to μ = 0.12, degrades at 0.088, and fails at 0.05.</p>
+      <div class="levels"><span class="lv ok"><b>μ 0.30</b>20/20</span><span class="lv ok"><b>μ 0.20</b>20/20</span><span class="lv ok"><b>μ 0.12</b>18/20</span><span class="lv mid"><b>μ 0.088</b>13/20</span><span class="lv low"><b>μ 0.05</b>1/20</span></div>
+    </div>
+    <div class="tab-cap" id="cap-t" data-cap hidden>
+      <p><b>Outdoor terrain, 20 trials each.</b> BOLT stays upright on sand, grass, roots and clay, and drops to a crawl on rubble.</p>
+      <div class="levels"><span class="lv ok"><b>Sand dunes</b>19/20</span><span class="lv ok"><b>Grass</b>20/20</span><span class="lv ok"><b>Roots, leaves</b>20/20</span><span class="lv ok"><b>Sticky clay</b>20/20</span><span class="lv mid"><b>Rubble</b>9/20</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REAL ROBOT ================= -->
+<section class="sec" id="real">
+  <div class="wrap-copy story-head">
+    <p class="eyebrow rv">Real robot</p>
+    <h2 class="hx rv">Out of the simulator. <br>Onto a real G1.</h2>
+    <p class="lede rv">A Unitree G1 running the SONIC controller with BOLT on top. It goes under a table with the lights on and with the lights off, under a higher table, and through a narrow gap. <b>After the crawl, BOLT stops and the robot stands up on the user's command.</b></p>
+  </div>
+  <div class="wrap render wide rv">
+    <div class="ph media"><video src="media/real_robot.mp4" poster="media/real_robot_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="A real Unitree G1 hand-crawls under a table with lights on, with lights off, under a higher table, and sidesteps through a narrow gap."></video></div>
   </div>
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="sec" id="faq">
+<section class="sec band" id="faq">
   <div class="wrap-copy">
     <h2 class="hl-head rv">Questions? Answers.</h2>
     <div class="faq-top"><button class="faq-all" id="faqAll" type="button" aria-expanded="false">Expand all</button></div>
     <div class="faq">
-      <details><summary>Is the comparison fair?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>Short direct answer.</b> Then a sentence or two of detail.</p></div></details>
-      <details><summary>What does it need to run?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>Short direct answer.</b> Then a sentence or two of detail.</p></div></details>
-      <details><summary>Does it work in the real world?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>Short direct answer.</b> Then a sentence or two of detail.</p></div></details>
-      <details><summary>Will the code be released?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>Short direct answer.</b> Then a sentence or two of detail.</p></div></details>
+      <details><summary>What does BOLT need to run?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>An RGB&#8209;D camera, the robot model and a short self-test.</b> From the robot model (URDF) and the self-test, BOLT learns how low the robot can go and what each of the controller's modes can do. It also reads the recent joint and command history.</p></div></details>
+      <details><summary>Does it replace the navigation stack?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>No.</b> A local planner still sets the heading toward the goal. BOLT only decides which behavior mode the frozen controller should use to get there.</p></div></details>
+      <details><summary>Can it add a skill the controller doesn't have?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>No.</b> BOLT chooses among the modes the controller already has, so it inherits that controller's limits. That's where the failures in the stress tests come from.</p></div></details>
     </div>
   </div>
 </section>
 
 <!-- ================= CITATION ================= -->
-<section class="sec band cite" id="cite">
+<!-- EDIT: venue, full title, authors, links and BibTeX are still placeholders -->
+<section class="sec cite" id="cite">
   <div class="wrap-copy">
     <p class="eyebrow rv">Venue 2026</p>
-    <h2 class="rv">Full Paper Title: A Descriptive Subtitle</h2>
+    <h2 class="rv">BOLT: Full Paper Title</h2>
     <p class="authors rv"><a href="#">Author One</a>*, <a href="#">Author Two</a>*, <a href="#">Author Three</a>, <a href="#">Author Four</a>†</p>
     <p class="aff rv">Institution · *Equal contribution · †Equal advising</p>
-    <div class="btns rv"><a class="cta" href="#">Paper</a><a class="cta ghost" href="#">Code</a><a class="cta ghost" href="media/hero.mp4" data-film>Video</a></div>
+    <div class="btns rv"><a class="cta" href="#">Paper</a><a class="cta ghost" href="#">Code</a></div>
     <div class="bib rv">
       <div class="bib-head"><span>BibTeX</span><button type="button" id="bibCopy">Copy</button></div>
-<pre id="bibText">@inproceedings{author2026project,
-  title     = {Full Paper Title: A Descriptive Subtitle},
+<pre id="bibText">@inproceedings{author2026bolt,
+  title     = {BOLT: Full Paper Title},
   author    = {One, Author and Two, Author and Three, Author and Four, Author},
   booktitle = {Venue},
   year      = {2026}
@@ -247,16 +323,11 @@
 <footer class="foot">
   <div class="wrap-copy">
     <ol>
-      <li>Footnote one: definitions or measurement details.</li>
-      <li>Footnote two.</li>
+      <li>Success is reaching the goal. Rates are over 20 trials per setting unless noted; the school rescue and baseline comparison use 5 trials per method.</li>
+      <li>GPU-hours count training time only, not data collection.</li>
     </ol>
-    <p>© 2026 Project Name</p>
+    <p>© 2026 BOLT</p>
   </div>
 </footer>
-
-<dialog class="film" id="film">
-  <button class="film-x" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <video controls playsinline preload="none"></video>
-</dialog>
 </body>
 </html>
