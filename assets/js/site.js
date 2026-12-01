@@ -1,5 +1,5 @@
 // Project-page behaviour: nav menu, hero video, school flythrough, tabbed stages,
-// school explorer, FAQ expand-all, BibTeX copy, scroll reveal.
+// school explorer, FAQ expand-all, scroll reveal.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -97,6 +97,7 @@
     const show = (b, play) => {
       btns.forEach(x => x.setAttribute('aria-pressed', x === b));
       $$('[data-cap]', block).forEach(c => (c.hidden = c.id !== b.dataset.for));
+      if (b.dataset.ar) v.parentElement.style.aspectRatio = b.dataset.ar;  // stage takes the clip's shape
       if (v.getAttribute('src') !== b.dataset.src) { v.poster = b.dataset.poster || ''; v.src = b.dataset.src; }
       else v.currentTime = 0;
       if (play) v.play().catch(() => {});
@@ -154,14 +155,6 @@
     const open = all.getAttribute('aria-expanded') !== 'true';
     $$('.faq details').forEach(d => (d.open = open));
     all.setAttribute('aria-expanded', open); all.textContent = open ? 'Collapse all' : 'Expand all';
-  });
-
-  // ---- BibTeX copy
-  const bc = $('#bibCopy');
-  if (bc) bc.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('#bibText').textContent); bc.textContent = 'Copied'; }
-    catch { bc.textContent = 'Select & copy'; }
-    setTimeout(() => (bc.textContent = 'Copy'), 1800);
   });
 
   // ---- Scroll reveal

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOLT: the right move, at the right moment.</title>
-<meta name="description" content="BOLT is a decision layer that looks at the scene and picks walk, crouch, crawl or sidestep for the controller a robot already has, in real time, with no retraining.">
-<meta property="og:title" content="BOLT: diverse behaviors without retraining the controller">
-<meta property="og:description" content="A decision layer that picks walk, crouch, crawl or sidestep from what the robot sees. In real time. No retraining.">
+<title>BOLT: behavior mode selection without retraining the controller</title>
+<meta name="description" content="BOLT selects which of a frozen controller&#39;s behavior modes (walk, crouch, crawl, sidestep) to execute from RGB-D input, at 4 Hz, without retraining the controller.">
+<meta property="og:title" content="BOLT: behavior mode selection without retraining the controller">
+<meta property="og:description" content="BOLT selects walk, crouch, crawl or sidestep from RGB-D input for an existing controller, without retraining it.">
 <meta property="og:image" content="media/hero_poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,30 +23,27 @@
   <div class="explore">
     <button class="pill out" id="exploreBtn" type="button" aria-expanded="false" aria-controls="exploreMenu">Explore</button>
     <div class="explore-menu" id="exploreMenu" hidden>
-      <a href="#school">The school and the mission</a>
-      <a href="#fails">What everyone else does</a>
-      <a href="#why">Why they fail</a>
-      <a href="#retrain">Why not retrain?</a>
-      <a href="#method">How BOLT works</a>
-      <a href="#controllers">Any controller</a>
-      <a href="#explore">Explore the school</a>
+      <a href="#school">Scene</a>
+      <a href="#fails">Baselines</a>
+      <a href="#why">Problem</a>
+      <a href="#retrain">Retraining baseline</a>
+      <a href="#method">Method</a>
+      <a href="#controllers">Other controllers</a>
+      <a href="#explore">Per-run modes</a>
       <a href="#sweeps">Stress tests</a>
-      <a href="#real">Real robot</a>
-      <a href="#cite">Paper and citation</a>
+      <a href="#real">Hardware</a>
     </div>
   </div>
-  <!-- EDIT: paper link -->
-  <a class="pill solid" href="#cite">Paper</a>
 </nav>
 
 <main id="main">
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap fit">
     <p class="eyebrow rv">BOLT</p>
-    <h1 class="hx rv">The right move, <br>at the right moment.</h1>
-    <p class="hero-sub rv">BOLT picks walk, crouch, crawl or sidestep in real time. No retraining.</p>
+    <h1 class="hx rv">Selecting behavior modes without retraining</h1>
+    <p class="hero-sub rv">From RGB&#8209;D input, BOLT chooses which of a controller&#39;s existing modes to run: walk, crouch, crawl or sidestep. It decides at 4&nbsp;Hz and does not change the controller&#39;s weights.</p>
   </div>
   <div class="wrap-mid hero-stage">
     <div class="ph media rv">
@@ -66,12 +63,12 @@
     <video id="flyM" class="scrub fly-m" data-range=".36 1" data-fade=".30 .38" data-src="media/rescue_fly.mp4" poster="media/rescue_fly_poster.jpg" muted playsinline preload="none" aria-label="One continuous shot: down a cluttered school corridor to a classroom doorway partly blocked by a wooden pallet, under the low gap, and into the dark classroom where a worker waves and people are stuck."></video>
     <div class="fly-shade" aria-hidden="true"></div>
     <div class="fly-beats">
-      <div class="beat" data-from="0" data-to=".11"><p class="eyebrow">The mission</p><h2>This is a school.</h2><p>A robot is about to go in. It has never seen this building before.</p></div>
-      <div class="beat" data-from=".11" data-to=".22"><h2>Part of it has collapsed.</h2><p>Doors hang off their hinges. Slabs lie across the halls. There is no map.</p></div>
-      <div class="beat" data-from=".22" data-to=".34"><h2>Every room asks for something different.</h2><p>Walk under one beam. Crouch under the next. Crawl, or turn sideways to fit through.</p></div>
-      <div class="beat wide" data-from=".34" data-to=".49"><h2>Deeper in, the way is blocked.</h2><p>Clutter fills the corridor to a classroom, and a wooden pallet partly blocks the way in.</p></div>
-      <div class="beat wide" data-from=".49" data-to=".76"><h2>The only way through is underneath.</h2><p>The gap is too low to walk through. The robot has to see that, and choose to crawl on its own.</p></div>
-      <div class="beat wide" data-from=".76" data-to="2"><h2>Inside, there are people stuck who need help.</h2><p>Reaching them means making the right move at every step, and that is the choice BOLT makes.</p></div>
+      <div class="beat" data-from="0" data-to=".11"><p class="eyebrow">Scene</p><h2>A partially collapsed school</h2><p>The building is not seen during training, and no map is given. The robot only knows its goal relative to where it starts.</p></div>
+      <div class="beat" data-from=".11" data-to=".22"><h2>You'll never know what you'll encounter</h2><p>Fallen doors, slabs and furniture create low overhangs, narrow gaps and obstacles on the floor.</p></div>
+      <div class="beat" data-from=".22" data-to=".34"><h2>Different obstacles require different behavior modes</h2><p>Some obstacles can be traversed by walking, while others require the robot to crouch, crawl, or sidestep.</p></div>
+      <div class="beat wide" data-from=".34" data-to=".49"><h2>The robot encounters its first obstacle on the way to the classroom</h2><p>A wooden pallet partially obstructs the classroom entrance, leaving limited clearance underneath.</p></div>
+      <div class="beat wide" data-from=".49" data-to=".76"><h2>The opening is too low for upright walking</h2><p>Using visual observations from the robot's camera, BOLT identifies the need for a different behavior mode and selects crawling to navigate through the opening.</p></div>
+      <div class="beat wide" data-from=".76" data-to="2"><h2>The mission: reach and rescue the people inside</h2><p>Reaching the people inside requires selecting the right behavior mode at the right moment. This is where BOLT comes in.</p></div>
     </div>
     <div class="fly-bar" aria-hidden="true"><i id="flyProg"></i></div>
   </div>
@@ -79,41 +76,41 @@
 
 <!-- ================= WHAT EVERYONE ELSE DOES (tabs) ================= -->
 <section class="sec band" id="fails">
-  <div class="wrap-copy story-head">
-    <p class="eyebrow rv">What everyone else does</p>
-    <h2 class="hx rv">Eight methods. <br>None got through.</h2>
-    <p class="lede rv">We gave this scene to eight methods from three families of approaches, five trials each. <b>None of them reached the people. BOLT reached them every time.</b></p>
+  <div class="wrap-copy story-head fit">
+    <p class="eyebrow rv">Baselines</p>
+    <h2 class="hx rv">Eight baselines, all fail to switch modes</h2>
+    <p class="lede rv">We ran eight methods from three families in this scene, five trials each. None were able to change modes. With BOLT, the robot switched in all 5 trials.</p>
   </div>
   <div class="wrap-mid tabs" data-tabs>
     <div class="seg rv" role="group" aria-label="Choose an approach">
-      <button type="button" aria-pressed="true" data-src="media/fail_costmap.mp4" data-poster="media/fail_costmap_poster.jpg" data-for="cap-cost">Cost-map navigation</button>
-      <button type="button" aria-pressed="false" data-src="media/fail_generalist.mp4" data-poster="media/fail_generalist_poster.jpg" data-for="cap-gen">Generalist policies</button>
-      <button type="button" aria-pressed="false" data-src="media/fail_highlevel.mp4" data-poster="media/fail_highlevel_poster.jpg" data-for="cap-hl">Rule-based selection</button>
-      <button type="button" aria-pressed="false" data-src="media/bolt_rescue.mp4" data-poster="media/bolt_rescue_poster.jpg" data-for="cap-bolt" class="seg-bolt">With BOLT</button>
+      <button type="button" aria-pressed="true" data-src="media/fail_costmap.mp4" data-poster="media/fail_costmap_poster.jpg" data-ar="1280/338" data-for="cap-cost">Cost-map navigation</button>
+      <button type="button" aria-pressed="false" data-src="media/fail_generalist.mp4" data-poster="media/fail_generalist_poster.jpg" data-ar="1280/410" data-for="cap-gen">Generalist policies</button>
+      <button type="button" aria-pressed="false" data-src="media/fail_highlevel.mp4" data-poster="media/fail_highlevel_poster.jpg" data-ar="1280/338" data-for="cap-hl">Rule-based selection</button>
+      <button type="button" aria-pressed="false" data-src="media/bolt_rescue.mp4" data-poster="media/bolt_rescue_poster.jpg" data-ar="16/9" data-for="cap-bolt" class="seg-bolt">With BOLT</button>
     </div>
-    <div class="ph media stage rv"><video src="media/fail_costmap.mp4" poster="media/fail_costmap_poster.jpg" muted playsinline preload="metadata"></video></div>
-    <div class="tab-cap" id="cap-cost" data-cap><span class="score bad">0 of 15</span><p><b>VAMOS, STEPP and TravBlox.</b> They plan a path and a speed for the controller. The robot walks upright into the pallets, or finds no path and gives up.</p></div>
-    <div class="tab-cap" id="cap-gen" data-cap hidden><span class="score bad">0 of 10</span><p><b>PHP, retrained with a crouch skill, and URMA.</b> One policy trained for many terrains. Both walk into the pallets, and PHP falls in 4 of 5 trials.</p></div>
-    <div class="tab-cap" id="cap-hl" data-cap hidden><span class="score bad">0 of 15</span><p><b>Stock SONIC and two of our own ablations.</b> It only walks, or only changes gait and speed, or a hand-written rule picks crouch when the gap needs a crawl.</p></div>
-    <div class="tab-cap" id="cap-bolt" data-cap hidden><span class="score good">5 of 5</span><p><b>SONIC + BOLT.</b> BOLT sees the gap, selects crawl, and the robot reaches the people. The controller was not retrained.</p></div>
+    <div class="ph media stage rv" style="aspect-ratio:1280/338"><video src="media/fail_costmap.mp4" poster="media/fail_costmap_poster.jpg" muted playsinline preload="metadata"></video></div>
+    <div class="tab-cap" id="cap-cost" data-cap><span class="score bad">0 of 15</span><p><b>Cost-map navigation: VAMOS, STEPP, TravBlox.</b> They plan a path and a speed for the existing controller. The robot either walks upright into the pallets or finds no path and stops.</p></div>
+    <div class="tab-cap" id="cap-gen" data-cap hidden><span class="score bad">0 of 10</span><p><b>Generalist policies: PHP (retrained with a crouch skill) and URMA.</b> Single policies trained on different embodiments. Both walk into the pallets; PHP falls in 4 of 5 trials.</p></div>
+    <div class="tab-cap" id="cap-hl" data-cap hidden><span class="score bad">0 of 15</span><p><b>Rule-based selection: stock SONIC and two of our ablations.</b> SONIC alone only walks. Selecting only gait and speed keeps the robot upright. A hand-written rule selects crouch, but the opening needs a crawl.</p></div>
+    <div class="tab-cap" id="cap-bolt" data-cap hidden><span class="score good">5 of 5</span><p><b>SONIC + BOLT.</b> BOLT selects crawl and the robot is able to switch modes with the same stock SONIC controller. The controller is not retrained.</p></div>
   </div>
 </section>
 
 <!-- ================= WHY THEY FAIL ================= -->
 <section class="sec" id="why">
-  <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Why they fail</p>
-    <h2 class="hx rv">The skills are already there. <br>Nothing chooses them.</h2>
-    <p class="lede rv">Modern whole-body controllers can already walk, crouch, crawl and sidestep. But a navigation stack only sends a speed and a direction, so the controller does the default thing and walks. <b>What's missing is one decision: which mode does this scene need?</b></p>
+  <div class="wrap-copy story-head fit">
+    <p class="eyebrow rv">Problem</p>
+    <h2 class="hx rv">The modes exist, but nothing selects them</h2>
+    <p class="lede rv">Whole-body controllers such as SONIC already support walk, crouch, crawl and sidestep. A navigation stack sends only a speed and a direction, so the controller stays in its default walking mode. <b>The missing piece is a decision: which mode does the current scene need?</b></p>
   </div>
   <div class="wrap pair">
     <figure class="rv">
       <div class="ph media still"><img src="media/modes.jpg" alt="Four poses of the same humanoid controller: walk, crouch, crawl and sidestep." loading="lazy"></div>
-      <figcaption><b>Already learned.</b> One controller, four behavior modes.</figcaption>
+      <figcaption><b>Available modes.</b> A single controller supports walk, Fast-walk, Slow-walk, crouch, crawl and sidestep and many more.</figcaption>
     </figure>
     <figure class="rv">
       <div class="ph media still"><img src="media/problem.jpg" alt="Diagram: camera feeds navigation, which sends only speed and direction to the controller. Walk is used by default; crouch, crawl and sidestep are available but not used." loading="lazy"></div>
-      <figcaption><b>Never used.</b> Speed and direction alone always mean walk.</figcaption>
+      <figcaption><b>Default behavior.</b> A speed and direction command is only being sent to the controller which always results in walking.</figcaption>
     </figure>
   </div>
 </section>
@@ -121,9 +118,9 @@
 <!-- ================= WHY NOT RETRAIN ================= -->
 <section class="sec band" id="retrain">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">The obvious fix</p>
-    <h2 class="hx rv">Retrain it? <br>172 GPU-hours. Still zero.</h2>
-    <p class="lede rv">We took PHP, a teacher-student RL policy, and retrained it with a crouch skill. It crouches in the environment it was trained in. In the unseen school it doesn't crouch, and it falls. <b>A wider camera, more clutter and longer training still got zero.</b></p>
+    <p class="eyebrow rv">Retraining baseline</p>
+    <h2 class="hx rv">Retraining PHP did not transfer</h2>
+    <p class="lede rv">We retrained PHP, a teacher&ndash;student RL policy, with an added crouch skill. It crouches in its training environment but not in the unseen school, where it falls. <b>A wider camera, cluttered training scenes and longer training did not help: 0 successes after 172 GPU-hours.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
     <div class="ph media"><video src="media/php_retrain.mp4" poster="media/php_retrain_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="Left: retrained PHP crouches under slabs in its training environment. Right: in the unseen school overhang it does not crouch and falls."></video></div>
@@ -149,16 +146,17 @@
 
 <!-- ================= HOW BOLT WORKS ================= -->
 <section class="sec" id="method">
-  <div class="wrap-copy story-head">
-    <p class="eyebrow rv">How BOLT works</p>
-    <h2 class="hx rv">See. Predict. Choose. <br>Four times a second.</h2>
-    <p class="lede rv">BOLT sits between navigation and a frozen controller. It doesn't move the robot itself. It chooses which of the controller's existing modes to run. <b>The controller is never retrained.</b></p>
+  <div class="wrap-copy story-head fit">
+    <p class="eyebrow rv">Method</p>
+    <h2 class="hx rv">Predict each mode&#39;s outcome, then select the best mode</h2>
+    <p class="lede rv">BOLT operates between the local planner and a frozen low-level controller. Rather than generating joint-level commands, it selects which of the controller&#39;s available modes to execute. Consequently, BOLT&#39;s capabilities are bounded by the control modes and input interface supported by the underlying controller. <b>The controller&#39;s weights are neither fine-tuned nor retrained.</b></p>
+    <!-- <p class="lede rv">BOLT runs between the local planner and a frozen controller. It does not output joint commands; it selects which of the controller&#39;s modes to execute. And it always depends on the controllers input, some controllers only has a limited set of modes and capabilities. <b>The controller&#39;s weights are neither finetuned nor retrained.</b></p> -->
   </div>
   <div class="wrap steps">
-    <div class="step rv"><h3>See the scene</h3><p>RGB&#8209;D frames give the free height, the gap width and the ground ahead.</p></div>
-    <div class="step rv"><h3>Know the robot</h3><p>The robot model and a short controller self-test tell BOLT how low the robot can go and which modes it has.</p></div>
-    <div class="step rv"><h3>Predict each mode</h3><p>An ensemble of five outcome models predicts, for every mode, success, falls, contact, stalls and progress.</p></div>
-    <div class="step rv"><h3>Choose in real time</h3><p>It runs the best-scoring mode, penalizing uncertainty and fall risk, every 0.25 s. The controller runs at 50 Hz underneath.</p></div>
+    <div class="step rv"><h3>Scene input</h3><p>RGB&#8209;D frames give the free height, the gap width and the ground ahead.</p></div>
+    <div class="step rv"><h3>Robot input</h3><p>The URDF and a short self-test of each controller mode give the robot&#39;s limits, such as its minimum height.</p></div>
+    <div class="step rv"><h3>Outcome prediction</h3><p>An ensemble of five models predicts success, fall, contact, stall and progress for every mode.</p></div>
+    <div class="step rv"><h3>Mode selection</h3><p>Every 0.25 s, the mode with the best score is selected, penalized by uncertainty and fall risk. The controller runs at 50 Hz.</p></div>
   </div>
   <div class="wrap render wide rv">
     <div class="ph media fit"><video src="media/method.mp4" poster="media/method_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="Animated architecture: inputs (RGB-D, joint history, robot model, self-test) feed an outcome model; mode selection scores each mode; the frozen controller executes. In real time BOLT switches from walk to crouch."></video></div>
@@ -167,16 +165,16 @@
 
 <!-- ================= ANY CONTROLLER ================= -->
 <section class="sec band" id="controllers">
-  <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Any controller</p>
-    <h2 class="hx rv">Plug it into the controller <br>you already have.</h2>
-    <p class="lede rv">SONIC, AMO and GR00T are blind controllers. On their own, none of them gets under the overhang. BOLT adds RGB&#8209;D and chooses their modes <b>without retraining any of them.</b></p>
+  <div class="wrap-copy story-head fit">
+    <p class="eyebrow rv">Other controllers</p>
+    <h2 class="hx rv">The same module on three controllers</h2>
+    <p class="lede rv">SONIC, AMO and GR00T have no perception; on their own, none of them passes the overhang. BOLT adds RGB&#8209;D input and selects their modes, <b>without retraining any of them.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
     <div class="ph media fit"><video src="media/controllers.mp4" poster="media/controllers_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="Top row: SONIC, AMO and GR00T alone get stuck at the overhang. Bottom row: with BOLT, SONIC crawls, AMO bends low and GR00T crouches through."></video></div>
   </div>
   <div class="wrap-copy sbs rv">
-    <div class="sbs-h"><b>Controller alone</b><span>blind</span></div>
+    <div class="sbs-h"><b>Controller alone</b><span>no perception</span></div>
     <div class="sbs-h"><b>+ BOLT</b><span>no retraining</span></div>
     <div class="sbs-row"><h4>SONIC</h4><div><b>0 / 3</b><span>stuck</span></div><div class="win"><b>20 / 20</b><span>crawls</span></div></div>
     <div class="sbs-row"><h4>AMO</h4><div><b>0 / 3</b><span>stuck</span></div><div class="win"><b>3 / 3</b><span>bends low</span></div></div>
@@ -189,10 +187,10 @@
      mode BOLT chose at that moment, read from the run's own decision log. Each button carries
      its robot; the list shows only the selected robot's runs. -->
 <section class="sec" id="explore">
-  <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Explore the school</p>
-    <h2 class="hx rv">Two robots. One BOLT. <br>Watch it choose.</h2>
-    <p class="lede rv">Every clip is labelled live with the behavior mode BOLT picked at that moment: walk, crouch, crawl or side-step. <b>The humanoid and the quadruped get the same decision layer on top of their own controllers, and neither controller is retrained.</b></p>
+  <div class="wrap-copy story-head fit">
+    <p class="eyebrow rv">Per-run modes</p>
+    <h2 class="hx rv">Modes selected on a humanoid and a quadruped</h2>
+    <p class="lede rv">Each clip shows the mode BOLT selected at every moment, read from the run&#39;s decision log. <b>The G1 uses the GEAR&#8209;SONIC controller and Spot uses ReLIC; neither is retrained.</b></p>
   </div>
   <div class="wrap explorer rv" id="explorer">
     <div class="ex-stage">
@@ -205,25 +203,25 @@
     </div>
     <div class="ex-list" role="group" aria-label="Choose a run">
       <div class="ex-group">
-        <h3>Get under</h3>
+        <h3>Overhang</h3>
         <button type="button" class="ex-item" data-robot="g1" data-id="g1_getunder_crouch" data-ar="16/9" data-title="High doorway" data-detail="Lintel at 1.30 m" data-modes="walk → crouch" data-note="">High doorway<span>walk → crouch</span></button>
         <button type="button" class="ex-item" data-robot="g1" data-id="g1_getunder_handcrawl" data-ar="16/9" data-title="Door frame on two cabinets" data-detail="Underside at 0.91 m" data-modes="walk → hand crawl" data-note="">Door frame on two cabinets<span>walk → hand crawl</span></button>
         <button type="button" class="ex-item" data-robot="spot" data-id="spot_getunder_crouch" data-ar="16/9" data-title="Wardrobe on two cabinets" data-detail="Underside at 0.91 m, never seen in training" data-modes="walk → crouch" data-note="">Wardrobe on two cabinets<span>walk → crouch</span></button>
         <button type="button" class="ex-item" data-robot="spot" data-id="spot_getunder_crawl" data-ar="16/9" data-title="Door frame on two cabinets" data-detail="Underside at 0.91 m" data-modes="walk → crouch → crawl (body low)" data-note="">Door frame on two cabinets<span>walk → crouch → crawl (body low)</span></button>
       </div>
       <div class="ex-group">
-        <h3>Step over</h3>
+        <h3>Obstacle on the floor</h3>
         <button type="button" class="ex-item" data-robot="g1" data-id="g1_stepover_crawl" data-ar="16/9" data-title="Broken door on the floor" data-detail="18 cm high" data-modes="walk → hand crawl ⇄ elbow crawl" data-note="">Broken door on the floor<span>walk → hand crawl ⇄ elbow crawl</span></button>
         <button type="button" class="ex-item" data-robot="spot" data-id="spot_stepover_door" data-ar="16/9" data-title="Broken door on the floor" data-detail="18 cm high" data-modes="walk → crawl (body low)" data-note="">Broken door on the floor<span>walk → crawl (body low)</span></button>
         <button type="button" class="ex-item" data-robot="spot" data-id="spot_stepover_lamp" data-ar="16/9" data-title="Fallen ceiling lamp" data-detail="9 cm high" data-modes="walk" data-note="">Fallen ceiling lamp<span>walk</span></button>
       </div>
       <div class="ex-group">
-        <h3>Squeeze through</h3>
+        <h3>Narrow passage</h3>
         <button type="button" class="ex-item" data-robot="g1" data-id="g1_squeeze_sidestep" data-ar="16/9" data-title="Passage between lockers" data-detail="0.75 m wide" data-modes="walk → side-step" data-note="">Passage between lockers<span>walk → side-step</span></button>
         <button type="button" class="ex-item" data-robot="spot" data-id="spot_squeeze" data-ar="16/9" data-title="Passage between lockers" data-detail="0.75 m wide" data-modes="walk" data-note="">Passage between lockers<span>walk</span></button>
       </div>
       <div class="ex-group">
-        <h3>Slippery floors</h3>
+        <h3>Low friction</h3>
         <button type="button" class="ex-item" data-robot="g1" data-id="g1_slippery_oil" data-ar="16/9" data-title="Oil spill in the gym" data-detail="Friction μ = 0.09" data-modes="walk → hand crawl" data-note="2× speed">Oil spill in the gym<span>walk → hand crawl</span></button>
         <button type="button" class="ex-item" data-robot="g1" data-id="g1_slippery_wettile" data-ar="16/9" data-title="Wet tiles" data-detail="Friction μ = 0.20" data-modes="walk → side-step" data-note="">Wet tiles<span>walk → side-step</span></button>
         <button type="button" class="ex-item" data-robot="spot" data-id="spot_slippery_oil" data-ar="16/9" data-title="Oil spill in the gym" data-detail="Friction μ = 0.09" data-modes="walk" data-note="">Oil spill in the gym<span>walk</span></button>
@@ -237,8 +235,8 @@
 <section class="sec band" id="sweeps">
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">Stress tests</p>
-    <h2 class="hx rv">Pushed until it breaks.</h2>
-    <p class="lede rv">We made the scenes harder step by step: lower overhangs, narrower gaps, slicker floors, rougher ground. <b>Here is where BOLT holds, and where it stops.</b></p>
+    <h2 class="hx rv">Success rate as difficulty increases</h2>
+    <p class="lede rv">We varied one factor at a time: overhang height, gap width, floor friction and terrain type. <b>The results show where BOLT succeeds and where it fails.</b></p>
   </div>
   <div class="wrap-mid tabs" data-tabs>
     <div class="seg rv" role="group" aria-label="Choose a stress test">
@@ -249,19 +247,19 @@
     </div>
     <div class="ph media stage fit rv"><video src="media/sweep_height.mp4" poster="media/sweep_height_poster.jpg" muted playsinline preload="metadata"></video></div>
     <div class="tab-cap" id="cap-h" data-cap>
-      <p><b>Overhangs in the unseen school, from 1.30 m down to 0.65 m.</b> BOLT crawls and reaches the goal at every height. One run per level.</p>
+      <p><b>Overhang height, 1.30 m to 0.65 m (unseen school).</b> BOLT selects crawl and reaches the goal at every height. One run per level.</p>
       <div class="levels"><span class="lv ok"><b>1.30 m</b>reached</span><span class="lv ok"><b>1.10 m</b>reached</span><span class="lv ok"><b>0.90 m</b>reached</span><span class="lv ok"><b>0.75 m</b>reached</span><span class="lv ok"><b>0.65 m</b>reached</span></div>
     </div>
     <div class="tab-cap" id="cap-g" data-cap hidden>
-      <p><b>Office gaps, 20 trials each.</b> On wide gaps BOLT walks. On narrow ones it switches to sidestep. At 0.30 m it mostly gets stuck.</p>
+      <p><b>Gap width (office), 20 trials per width.</b> BOLT walks through wide gaps and switches to sidestep for narrow ones. At 0.30 m it fails in most trials.</p>
       <div class="levels"><span class="lv ok"><b>0.60 m</b>20/20</span><span class="lv ok"><b>0.50 m</b>20/20</span><span class="lv ok"><b>0.40 m</b>17/20</span><span class="lv mid"><b>0.35 m</b>11/20</span><span class="lv low"><b>0.30 m</b>4/20</span></div>
     </div>
     <div class="tab-cap" id="cap-f" data-cap hidden>
-      <p><b>Oily floors, 20 trials per friction level.</b> BOLT holds down to μ = 0.12, degrades at 0.088, and fails at 0.05.</p>
+      <p><b>Floor friction (oil), 20 trials per level.</b> Success stays high down to μ = 0.12, drops at 0.088 and fails at 0.05.</p>
       <div class="levels"><span class="lv ok"><b>μ 0.30</b>20/20</span><span class="lv ok"><b>μ 0.20</b>20/20</span><span class="lv ok"><b>μ 0.12</b>18/20</span><span class="lv mid"><b>μ 0.088</b>13/20</span><span class="lv low"><b>μ 0.05</b>1/20</span></div>
     </div>
     <div class="tab-cap" id="cap-t" data-cap hidden>
-      <p><b>Outdoor terrain, 20 trials each.</b> BOLT stays upright on sand, grass, roots and clay, and drops to a crawl on rubble.</p>
+      <p><b>Terrain type, 20 trials each.</b> BOLT walks on sand, grass, roots and clay, and selects crawl on rubble.</p>
       <div class="levels"><span class="lv ok"><b>Sand dunes</b>19/20</span><span class="lv ok"><b>Grass</b>20/20</span><span class="lv ok"><b>Roots, leaves</b>20/20</span><span class="lv ok"><b>Sticky clay</b>20/20</span><span class="lv mid"><b>Rubble</b>9/20</span></div>
     </div>
   </div>
@@ -270,9 +268,9 @@
 <!-- ================= REAL ROBOT ================= -->
 <section class="sec" id="real">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Real robot</p>
-    <h2 class="hx rv">Out of the simulator. <br>Onto a real G1.</h2>
-    <p class="lede rv">A Unitree G1 running the SONIC controller with BOLT on top. It goes under a table with the lights on and with the lights off, under a higher table, and through a narrow gap. <b>After the crawl, BOLT stops and the robot stands up on the user's command.</b></p>
+    <p class="eyebrow rv">Hardware</p>
+    <h2 class="hx rv">Deployment on a Unitree G1</h2>
+    <p class="lede rv">A Unitree G1 running the SONIC controller with BOLT.</p>
   </div>
   <div class="wrap render wide rv">
     <div class="ph media"><video src="media/real_robot.mp4" poster="media/real_robot_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="A real Unitree G1 hand-crawls under a table with lights on, with lights off, under a higher table, and sidesteps through a narrow gap."></video></div>
@@ -282,32 +280,12 @@
 <!-- ================= FAQ ================= -->
 <section class="sec band" id="faq">
   <div class="wrap-copy">
-    <h2 class="hl-head rv">Questions? Answers.</h2>
+    <h2 class="hl-head rv">Frequently asked questions</h2>
     <div class="faq-top"><button class="faq-all" id="faqAll" type="button" aria-expanded="false">Expand all</button></div>
     <div class="faq">
       <details><summary>What does BOLT need to run?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>An RGB&#8209;D camera, the robot model and a short self-test.</b> From the robot model (URDF) and the self-test, BOLT learns how low the robot can go and what each of the controller's modes can do. It also reads the recent joint and command history.</p></div></details>
       <details><summary>Does it replace the navigation stack?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>No.</b> A local planner still sets the heading toward the goal. BOLT only decides which behavior mode the frozen controller should use to get there.</p></div></details>
       <details><summary>Can it add a skill the controller doesn't have?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>No.</b> BOLT chooses among the modes the controller already has, so it inherits that controller's limits. That's where the failures in the stress tests come from.</p></div></details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CITATION ================= -->
-<!-- EDIT: the Paper and Code links are still placeholders (href="#") -->
-<section class="sec cite" id="cite">
-  <div class="wrap-copy">
-    <p class="eyebrow rv">CVPR 2026</p>
-    <h2 class="rv">BOLT: Behavior Mode Learning Without Retraining Controllers for Heterogeneous Robots in Highly Unstructured Environments</h2>
-    <p class="authors rv">Vignesh Rajagopal, Rohan Chandra</p>
-    <div class="btns rv"><a class="cta" href="#">Paper</a><a class="cta ghost" href="#">Code</a></div>
-    <div class="bib rv">
-      <div class="bib-head"><span>BibTeX</span><button type="button" id="bibCopy">Copy</button></div>
-<pre id="bibText">@inproceedings{rajagopal2026bolt,
-  title     = {{BOLT}: Behavior Mode Learning Without Retraining Controllers for Heterogeneous Robots in Highly Unstructured Environments},
-  author    = {Rajagopal, Vignesh and Chandra, Rohan},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2026}
-}</pre>
     </div>
   </div>
 </section>
