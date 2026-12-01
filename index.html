@@ -28,8 +28,8 @@
       <a href="#why">Problem</a>
       <a href="#retrain">Retraining baseline</a>
       <a href="#method">Method</a>
-      <a href="#controllers">Other controllers</a>
-      <a href="#explore">Per-run modes</a>
+      <a href="#controllers">Controllers</a>
+      <a href="#explore">Robots</a>
       <a href="#sweeps">Stress tests</a>
       <a href="#real">Hardware</a>
     </div>
@@ -77,7 +77,7 @@
 <!-- ================= WHAT EVERYONE ELSE DOES (tabs) ================= -->
 <section class="sec band" id="fails">
   <div class="wrap-copy story-head fit">
-    <p class="eyebrow rv">Baselines</p>
+    <!-- <p class="eyebrow rv">Baselines</p> -->
     <h2 class="hx rv">Eight baselines, all fail to switch modes</h2>
     <p class="lede rv">We ran eight methods from three families in this scene, five trials each. None were able to change modes. With BOLT, the robot switched in all 5 trials.</p>
   </div>
@@ -100,17 +100,13 @@
 <section class="sec" id="why">
   <div class="wrap-copy story-head fit">
     <p class="eyebrow rv">Problem</p>
-    <h2 class="hx rv">The modes exist, but nothing selects them</h2>
-    <p class="lede rv">Whole-body controllers such as SONIC already support walk, crouch, crawl and sidestep. A navigation stack sends only a speed and a direction, so the controller stays in its default walking mode. <b>The missing piece is a decision: which mode does the current scene need?</b></p>
+    <h2 class="hx rv">Post-training only improves the distribution over the default behavior</h2>
+    <p class="lede rv"><b>Gap in the literature.</b> A baseline controller trained to walk with a default gait (walking straight) cannot adapt in real time. It fails to crouch under an overhang and to sidestep through a narrow gap.</p>
   </div>
-  <div class="wrap pair">
+  <div class="wrap pair one">
     <figure class="rv">
-      <div class="ph media still"><img src="media/modes.jpg" alt="Four poses of the same humanoid controller: walk, crouch, crawl and sidestep." loading="lazy"></div>
-      <figcaption><b>Available modes.</b> A single controller supports walk, Fast-walk, Slow-walk, crouch, crawl and sidestep and many more.</figcaption>
-    </figure>
-    <figure class="rv">
-      <div class="ph media still"><img src="media/problem.jpg" alt="Diagram: camera feeds navigation, which sends only speed and direction to the controller. Walk is used by default; crouch, crawl and sidestep are available but not used." loading="lazy"></div>
-      <figcaption><b>Default behavior.</b> A speed and direction command is only being sent to the controller which always results in walking.</figcaption>
+      <div class="ph media still"><img src="media/problem_modes.jpg" alt="Camera feeds navigation, which sends only speed and direction to the controller. Below, the controller's four modes: walk is used by default; crouch, crawl and sidestep are shown faded as available but not used." loading="lazy"></div>
+      <figcaption><b>Available modes vs. default behavior.</b> A single controller supports walk, fast-walk, slow-walk, crouch, crawl, sidestep and more. Navigation sends it only a speed and a direction, so the controller always walks.</figcaption>
     </figure>
   </div>
 </section>
@@ -118,8 +114,8 @@
 <!-- ================= WHY NOT RETRAIN ================= -->
 <section class="sec band" id="retrain">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Retraining baseline</p>
-    <h2 class="hx rv">Retraining PHP did not transfer</h2>
+    <!-- <p class="eyebrow rv">Retraining baseline</p> -->
+    <h2 class="hx rv">The retrained PHP baseline failed to generalize to the held-out scene.</h2>
     <p class="lede rv">We retrained PHP, a teacher&ndash;student RL policy, with an added crouch skill. It crouches in its training environment but not in the unseen school, where it falls. <b>A wider camera, cluttered training scenes and longer training did not help: 0 successes after 172 GPU-hours.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
@@ -148,8 +144,8 @@
 <section class="sec" id="method">
   <div class="wrap-copy story-head fit">
     <p class="eyebrow rv">Method</p>
-    <h2 class="hx rv">Predict each mode&#39;s outcome, then select the best mode</h2>
-    <p class="lede rv">BOLT operates between the local planner and a frozen low-level controller. Rather than generating joint-level commands, it selects which of the controller&#39;s available modes to execute. Consequently, BOLT&#39;s capabilities are bounded by the control modes and input interface supported by the underlying controller. <b>The controller&#39;s weights are neither fine-tuned nor retrained.</b></p>
+    <h2 class="hx rv">BOLT learns a distribution over behaviors using RGB-D and proprioception.</h2>
+    <p class="lede rv">BOLT enables a robot to execute diverse behaviors e.g. crouching, crawling, and sidestepping, without having to retrain the controller each time for each specific behavior.</b></p>
     <!-- <p class="lede rv">BOLT runs between the local planner and a frozen controller. It does not output joint commands; it selects which of the controller&#39;s modes to execute. And it always depends on the controllers input, some controllers only has a limited set of modes and capabilities. <b>The controller&#39;s weights are neither finetuned nor retrained.</b></p> -->
   </div>
   <div class="wrap steps">
@@ -166,8 +162,7 @@
 <!-- ================= ANY CONTROLLER ================= -->
 <section class="sec band" id="controllers">
   <div class="wrap-copy story-head fit">
-    <p class="eyebrow rv">Other controllers</p>
-    <h2 class="hx rv">The same module on three controllers</h2>
+    <h2 class="hx rv">The same module on three different controllers</h2>
     <p class="lede rv">SONIC, AMO and GR00T have no perception; on their own, none of them passes the overhang. BOLT adds RGB&#8209;D input and selects their modes, <b>without retraining any of them.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
@@ -188,8 +183,7 @@
      its robot; the list shows only the selected robot's runs. -->
 <section class="sec" id="explore">
   <div class="wrap-copy story-head fit">
-    <p class="eyebrow rv">Per-run modes</p>
-    <h2 class="hx rv">Two embodiments, one behavior selection framework</h2>
+    <h2 class="hx rv">Same BOLT, different behavior modes across humanoid and quadruped robots.</h2>
     <p class="lede rv">Each clip shows the mode BOLT selected at every moment, read from the run&#39;s decision log. <b>The G1 uses the GEAR&#8209;SONIC controller and Spot uses ReLIC; neither is retrained.</b></p>
   </div>
   <div class="wrap explorer rv" id="explorer">
@@ -234,8 +228,8 @@
 <!-- ================= STRESS TESTS (tabs) ================= -->
 <section class="sec band" id="sweeps">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Stress tests</p>
-    <h2 class="hx rv">Success rate as difficulty increases</h2>
+    <!-- <p class="eyebrow rv">Stress tests</p> -->
+    <h2 class="hx rv">Stress tests across increasing difficulty levels</h2>
     <p class="lede rv">We varied one factor at a time: overhang height, gap width, floor friction and terrain type. <b>The results show where BOLT succeeds and where it fails.</b></p>
   </div>
   <div class="wrap-mid tabs" data-tabs>
@@ -268,8 +262,8 @@
 <!-- ================= REAL ROBOT ================= -->
 <section class="sec" id="real">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Hardware</p>
-    <h2 class="hx rv">Deployment on a Unitree G1</h2>
+    <!-- <p class="eyebrow rv">Hardware</p> -->
+    <h2 class="hx rv">Real-time Deployment on a Unitree G1</h2>
     <p class="lede rv">A Unitree G1 running the SONIC controller with BOLT.</p>
   </div>
   <div class="wrap render wide rv">

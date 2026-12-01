@@ -280,3 +280,5 @@ html:not(.js) .fly-m{display:none}
 /* Retraining caption matches the Problem caption's width: that width is its heading's, which is
    18.42 x the heading font size, so scaling by the same clamp() keeps the two equal at any width */
 #retrain .story-head .lede{width:calc(18.42 * clamp(22px,3.4vw,50px));max-width:100%;text-wrap:pretty}
+.pair.one{grid-template-columns:1fr;max-width:980px;margin-inline:auto}
+.pair.one .ph.media.still{aspect-ratio:1600/870}
