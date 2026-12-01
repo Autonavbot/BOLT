@@ -99,8 +99,8 @@
 <!-- ================= WHY THEY FAIL ================= -->
 <section class="sec" id="why">
   <div class="wrap-copy story-head fit">
-    <p class="eyebrow rv">Problem</p>
-    <h2 class="hx rv">Post-training only improves the distribution over the default behavior</h2>
+    <!-- <p class="eyebrow rv">Problem</p> -->
+    <h2 class="hx rv">Problem: Post-training only improves the distribution over the default behavior</h2>
     <p class="lede rv"><b>Gap in the literature.</b> A baseline controller trained to walk with a default gait (walking straight) cannot adapt in real time. It fails to crouch under an overhang and to sidestep through a narrow gap.</p>
   </div>
   <div class="wrap pair one">
@@ -143,8 +143,8 @@
 <!-- ================= HOW BOLT WORKS ================= -->
 <section class="sec" id="method">
   <div class="wrap-copy story-head fit">
-    <p class="eyebrow rv">Method</p>
-    <h2 class="hx rv">BOLT learns a distribution over behaviors using RGB-D and proprioception.</h2>
+    <!-- <p class="eyebrow rv">Method</p> -->
+    <h2 class="hx rv">Approach: BOLT learns a distribution over behaviors using RGB-D and proprioception.</h2>
     <p class="lede rv">BOLT enables a robot to execute diverse behaviors e.g. crouching, crawling, and sidestepping, without having to retrain the controller each time for each specific behavior.</b></p>
     <!-- <p class="lede rv">BOLT runs between the local planner and a frozen controller. It does not output joint commands; it selects which of the controller&#39;s modes to execute. And it always depends on the controllers input, some controllers only has a limited set of modes and capabilities. <b>The controller&#39;s weights are neither finetuned nor retrained.</b></p> -->
   </div>
@@ -162,7 +162,7 @@
 <!-- ================= ANY CONTROLLER ================= -->
 <section class="sec band" id="controllers">
   <div class="wrap-copy story-head fit">
-    <h2 class="hx rv">The same module on three different controllers</h2>
+    <h2 class="hx rv">The same BOLT module on three different G1 controllers</h2>
     <p class="lede rv">SONIC, AMO and GR00T have no perception; on their own, none of them passes the overhang. BOLT adds RGB&#8209;D input and selects their modes, <b>without retraining any of them.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
@@ -183,7 +183,7 @@
      its robot; the list shows only the selected robot's runs. -->
 <section class="sec" id="explore">
   <div class="wrap-copy story-head fit">
-    <h2 class="hx rv">Same BOLT, different behavior modes across humanoid and quadruped robots.</h2>
+    <h2 class="hx rv">The same BOLT module generalizes across different robot embodiments..</h2>
     <p class="lede rv">Each clip shows the mode BOLT selected at every moment, read from the run&#39;s decision log. <b>The G1 uses the GEAR&#8209;SONIC controller and Spot uses ReLIC; neither is retrained.</b></p>
   </div>
   <div class="wrap explorer rv" id="explorer">
