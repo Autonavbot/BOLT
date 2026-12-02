@@ -27,6 +27,7 @@
       <a href="#fails">Baselines</a>
       <a href="#why">Problem</a>
       <a href="#retrain">Retraining baseline</a>
+      <a href="#retrain-time">Retraining time</a>
       <a href="#method">Method</a>
       <a href="#controllers">Controllers</a>
       <a href="#explore">Robots</a>
@@ -78,8 +79,8 @@
 <section class="sec band" id="fails">
   <div class="wrap-copy story-head fit">
     <!-- <p class="eyebrow rv">Baselines</p> -->
-    <h2 class="hx rv">Eight baselines, all fail to switch modes</h2>
-    <p class="lede rv">We ran eight methods from three families in this scene, five trials each. None were able to change modes. With BOLT, the robot switched in all 5 trials.</p>
+    <h2 class="hx rv">SOTA methods are unable to adapt behaviors at test time so they need to be post-trained. Whereas, BOLT can adapt in real-time without retraining.</h2>
+    <p class="lede rv">We ran eight SOTA methods from three families on the same scene with five trials each. None were able to change modes. With BOLT, the robot performed a different mode in all 5 trials.</p>
   </div>
   <div class="wrap-mid tabs" data-tabs>
     <div class="seg rv" role="group" aria-label="Choose an approach">
@@ -100,7 +101,7 @@
 <section class="sec" id="why">
   <div class="wrap-copy story-head fit">
     <!-- <p class="eyebrow rv">Problem</p> -->
-    <h2 class="hx rv">Problem: Post-training only improves the distribution over the default behavior</h2>
+    <h2 class="hx rv">Post-training only improves the distribution over the default behavior</h2>
     <p class="lede rv"><b>Gap in the literature.</b> A baseline controller trained to walk with a default gait (walking straight) cannot adapt in real time. It fails to crouch under an overhang and to sidestep through a narrow gap.</p>
   </div>
   <div class="wrap pair one">
@@ -115,11 +116,30 @@
 <section class="sec band" id="retrain">
   <div class="wrap-copy story-head">
     <!-- <p class="eyebrow rv">Retraining baseline</p> -->
-    <h2 class="hx rv">The retrained PHP baseline failed to generalize to the held-out scene.</h2>
+    <h2 class="hx rv">Re-training/Finetuning both fails to generalize to held-out scenes. And costs more time.</h2>
     <p class="lede rv">We retrained PHP, a teacher&ndash;student RL policy, with an added crouch skill. It crouches in its training environment but not in the unseen school, where it falls. <b>A wider camera, cluttered training scenes and longer training did not help: 0 successes after 172 GPU-hours.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
     <div class="ph media"><video src="media/php_retrain.mp4" poster="media/php_retrain_poster.jpg" muted playsinline loop preload="metadata" data-inview aria-label="Left: retrained PHP crouches under slabs in its training environment. Right: in the unseen school overhang it does not crouch and falls."></video></div>
+  </div>
+</section>
+
+<section class="sec" id="retrain-time">
+  <div class="wrap-copy story-head fit">
+    <h2 class="hx rv">Retraining takes too much time</h2>
+    <p class="lede rv">Each attempt to add a crouch to PHP meant another round of training. The four rounds took 172 GPU-hours in total, and none produced a single success on the unseen overhang.</p>
+  </div>
+  <div class="wrap-mid">
+    <div class="ftile rv">
+      <p class="tbar-title">Cumulative GPU-hours spent retraining PHP</p>
+      <div class="tbar" role="img" aria-label="Stacked bar: 121 GPU-hours of full retraining, plus 14 for a wider camera, 19 for cluttered scenes and 18 for longer training, 172 in total, with 0 successes.">
+        <span style="flex:121"><b>121</b> full retraining</span>
+        <span style="flex:14"><b>+14</b></span>
+        <span style="flex:19"><b>+19</b></span>
+        <span style="flex:18"><b>+18</b></span>
+      </div>
+      <div class="tbar-key"><span>+14 wider camera</span><span>+19 cluttered scenes</span><span>+18 longer training</span><span class="tot">172 GPU-h total &middot; 0 / 263 on the unseen overhang</span></div>
+    </div>
   </div>
   <div class="wrap-mid">
     <div class="ftile rv">
@@ -144,7 +164,7 @@
 <section class="sec" id="method">
   <div class="wrap-copy story-head fit">
     <!-- <p class="eyebrow rv">Method</p> -->
-    <h2 class="hx rv">Approach: BOLT learns a distribution over behaviors using RGB-D and proprioception.</h2>
+    <h2 class="hx rv">BOLT learns a distribution over behaviors using RGB-D and proprioception.</h2>
     <p class="lede rv">BOLT enables a robot to execute diverse behaviors e.g. crouching, crawling, and sidestepping, without having to retrain the controller each time for each specific behavior.</b></p>
     <!-- <p class="lede rv">BOLT runs between the local planner and a frozen controller. It does not output joint commands; it selects which of the controller&#39;s modes to execute. And it always depends on the controllers input, some controllers only has a limited set of modes and capabilities. <b>The controller&#39;s weights are neither finetuned nor retrained.</b></p> -->
   </div>
@@ -183,7 +203,7 @@
      its robot; the list shows only the selected robot's runs. -->
 <section class="sec" id="explore">
   <div class="wrap-copy story-head fit">
-    <h2 class="hx rv">The same BOLT module generalizes across different robot embodiments.</h2>
+    <h2 class="hx rv">BOLT generalizes across different robot embodiments.</h2>
     <p class="lede rv">Each clip shows the mode BOLT selected at every moment, read from the run&#39;s decision log. <b>The G1 uses the GEAR&#8209;SONIC controller and Spot uses ReLIC; neither is retrained.</b></p>
   </div>
   <div class="wrap explorer rv" id="explorer">
