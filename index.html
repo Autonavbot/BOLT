@@ -20,6 +20,10 @@
 <!-- ================= NAV ================= -->
 <nav class="nav" aria-label="Project">
   <a class="nav-title" href="#top"><svg class="bolt-ico" viewBox="0 0 12 18" aria-hidden="true"><path d="M7.6 0 0 10.2h4.6L3.4 18 12 7.2H7.1z" fill="currentColor"/></svg>BOLT</a>
+  <div class="nav-logos">
+    <img class="lg-nv" src="media/logos/nvidia.svg" alt="NVIDIA">
+    <span class="lg-uva"><img src="media/logos/uva_rotunda.svg" alt=""><img src="media/logos/uva_wordmark.svg" alt="University of Virginia"></span>
+  </div>
   <div class="explore">
     <button class="pill out" id="exploreBtn" type="button" aria-expanded="false" aria-controls="exploreMenu">Explore</button>
     <div class="explore-menu" id="exploreMenu" hidden>
@@ -33,6 +37,7 @@
       <a href="#explore">Robots</a>
       <a href="#sweeps">Stress tests</a>
       <a href="#real">Hardware</a>
+      <a href="#ack">Acknowledgements</a>
     </div>
   </div>
 </nav>
@@ -79,7 +84,7 @@
 <section class="sec band" id="fails">
   <div class="wrap-copy story-head fit">
     <!-- <p class="eyebrow rv">Baselines</p> -->
-    <h2 class="hx rv">SOTA methods are unable to adapt behaviors at test time so they need to be post-trained. Whereas, BOLT can adapt in real-time without retraining.</h2>
+    <h2 class="hx rv">SOTA methods are unable to adapt behaviors at test time so they need to be post-trained. However...</h2>
     <p class="lede rv">We ran eight SOTA methods from three families on the same scene with five trials each. None were able to change modes. With BOLT, the robot performed a different mode in all 5 trials.</p>
   </div>
   <div class="wrap-mid tabs" data-tabs>
@@ -101,7 +106,7 @@
 <section class="sec" id="why">
   <div class="wrap-copy story-head fit">
     <!-- <p class="eyebrow rv">Problem</p> -->
-    <h2 class="hx rv">Post-training only improves the distribution over the default behavior</h2>
+    <h2 class="hx rv">...Post-training only improves the distribution over the default behavior</h2>
     <p class="lede rv"><b>Gap in the literature.</b> A baseline controller trained to walk with a default gait (walking straight) cannot adapt in real time. It fails to crouch under an overhang and to sidestep through a narrow gap.</p>
   </div>
   <div class="wrap pair one">
@@ -116,7 +121,7 @@
 <section class="sec band" id="retrain">
   <div class="wrap-copy story-head">
     <!-- <p class="eyebrow rv">Retraining baseline</p> -->
-    <h2 class="hx rv">Re-training/Finetuning both fails to generalize to held-out scenes. And costs more time.</h2>
+    <h2 class="hx rv">Re-training/Finetuning both fails to generalize to held-out scenes. And ...</h2>
     <p class="lede rv">We retrained PHP, a teacher&ndash;student RL policy, with an added crouch skill. It crouches in its training environment but not in the unseen school, where it falls. <b>A wider camera, cluttered training scenes and longer training did not help: 0 successes after 172 GPU-hours.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
@@ -126,7 +131,7 @@
 
 <section class="sec" id="retrain-time">
   <div class="wrap-copy story-head fit">
-    <h2 class="hx rv">Retraining takes too much time</h2>
+    <h2 class="hx rv">...It takes too much time</h2>
     <p class="lede rv">Each attempt to add a crouch to PHP meant another round of training. The four rounds took 172 GPU-hours in total, and none produced a single success on the unseen overhang.</p>
   </div>
   <div class="wrap-mid">
@@ -182,7 +187,7 @@
 <!-- ================= ANY CONTROLLER ================= -->
 <section class="sec band" id="controllers">
   <div class="wrap-copy story-head fit">
-    <h2 class="hx rv">The same BOLT module on three different G1 controllers</h2>
+    <h2 class="hx rv">BOLT works on different controllers with different capabilities without retraining.</h2>
     <p class="lede rv">SONIC, AMO and GR00T have no perception; on their own, none of them passes the overhang. BOLT adds RGB&#8209;D input and selects their modes, <b>without retraining any of them.</b></p>
   </div>
   <div class="wrap-mid render wide rv">
@@ -304,6 +309,13 @@
   </div>
 </section>
 
+<section class="sec" id="ack">
+  <div class="wrap-copy story-head fit">
+    <h2 class="hx rv">Acknowledgements</h2>
+    <p class="lede rv">This research was supported by the NVIDIA Academic Grant Program using four RTX PRO 6000 Blackwell GPUs, which enabled us to perform experiments in NVIDIA Isaac Sim 5.1 at full scale. We also thank the University of Virginia for providing the computational resources, research facilities, and experimental space for this work.</p>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -312,6 +324,7 @@
       <li>Success is reaching the goal. Rates are over 20 trials per setting unless noted; the school rescue and baseline comparison use 5 trials per method.</li>
       <li>GPU-hours count training time only, not data collection.</li>
     </ol>
+    <p>Website design inspired by <a href="https://supermimic.github.io/" target="_blank" rel="noopener">SuperMimic</a>.</p>
     <p>© 2026 BOLT</p>
   </div>
 </footer>

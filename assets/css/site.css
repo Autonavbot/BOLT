@@ -291,3 +291,10 @@ html:not(.js) .fly-m{display:none}
 .tbar-key .tot{margin-left:auto;color:var(--ink);font-weight:600}
 #retrain-time .wrap-mid+.wrap-mid .ftile{margin-top:20px}
 @media (min-width:735px){.tbar-title{font-size:21px}.tbar{height:64px}.tbar span{font-size:16px}.tbar-key{font-size:15px}}
+.nav-logos{display:flex;align-items:center;gap:18px;margin-right:10px}
+.nav-logos img{display:block;width:auto}
+.lg-nv{height:20px}
+.lg-uva{display:flex;align-items:center;gap:6px}.lg-uva img{height:26px}.lg-uva img+img{height:22px}
+.nav-logos .lg-uva::before{content:"";width:1px;height:22px;background:var(--hair);margin:0 6px 0 -6px}
+@media (max-width:560px){.nav-logos{gap:12px;margin-right:4px}.lg-nv{height:15px}.lg-uva img+img{display:none}.lg-uva img{height:22px}}
+#ack .story-head.fit{width:min(780px, calc(100% - 2 * var(--gut)))}
