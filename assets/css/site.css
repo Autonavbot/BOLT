@@ -296,3 +296,10 @@ html:not(.js) .fly-m{display:none}
 .lg-uva{display:flex;align-items:center;gap:8px}.lg-uva img{height:38px}.lg-uva img+img{height:32px}
 @media (max-width:560px){.nav-logos{margin-right:4px}.lg-uva img+img{display:none}.lg-uva img{height:32px}}
 #ack .story-head.fit{width:min(780px, calc(100% - 2 * var(--gut)))}
+.hero-btns{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.hbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font:500 16px/1 var(--text)}
+.hbtn:hover{text-decoration:none;background:#000}
+.hbtn svg{width:16px;height:16px}
+.lg-cral{height:40px}
+.nav-logos .lg-uva::before{content:"";width:1px;height:28px;background:var(--hair);margin-right:10px}
+@media (max-width:560px){.lg-cral{height:30px}}
