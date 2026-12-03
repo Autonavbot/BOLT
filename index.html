@@ -37,6 +37,7 @@
       <a href="#explore">Robots</a>
       <a href="#sweeps">Stress tests</a>
       <a href="#real">Hardware</a>
+      <a href="#bibtex">Citation</a>
       <a href="#ack">Acknowledgements</a>
     </div>
   </div>
@@ -309,6 +310,26 @@
       <details><summary>What does BOLT need to run?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>An RGB&#8209;D camera, the robot model and a short self-test.</b> From the robot model (URDF) and the self-test, BOLT learns how low the robot can go and what each of the controller's modes can do. It also reads the recent joint and command history.</p></div></details>
       <details><summary>Does it replace the navigation stack?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>No.</b> A local planner still sets the heading toward the goal. BOLT only decides which behavior mode the frozen controller should use to get there.</p></div></details>
       <details><summary>Can it add a skill the controller doesn't have?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="ans"><p><b>No.</b> BOLT chooses among the modes the controller already has, so it inherits that controller's limits. That's where the failures in the stress tests come from.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bibtex">
+  <div class="wrap-copy story-head fit">
+    <h2 class="hx rv">Citation</h2>
+  </div>
+  <div class="wrap-mid">
+    <div class="bib rv">
+      <div class="bib-head"><span>BibTeX</span><button type="button" id="bibCopy">Copy</button></div>
+<pre id="bibText">@misc{rajagopal2026boltbehaviormodelearning,
+      title={BOLT: Behavior Mode Learning Without Retraining Controllers for Heterogeneous Robots in Highly Unstructured Environments},
+      author={Vignesh Rajagopal and Rohan Chandra},
+      year={2026},
+      eprint={2612.03153},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.03153},
+}</pre>
     </div>
   </div>
 </section>
